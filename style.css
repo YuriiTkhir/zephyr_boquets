@@ -1,0 +1,21 @@
+/* Підключення шрифтів з Google Fonts (дизайн-система з ЛР №4–6) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* Нативні CSS-змінні в :root для поєднання з Tailwind CSS (принцип DRY) */
+:root {
+    --color-bg: #FAFAFA;
+    --color-primary: #3E2723;
+    --color-accent: #FFD1DC;
+    --color-accent-hover: #ffb6c1;
+    --color-eco: #E2F0CB;
+    --media-radius: 1rem;
+    --media-max-width: 56rem;
+    --media-shadow: 0 10px 25px -5px rgba(62, 39, 35, 0.14);
+}
+
+/* Адаптивний контейнер для медіаінтеграцій без дублювання стилів */
+.media-frame-wrapper {
+    max-width: var(--media-max-width);
+    border-radius: var(--media-radius);
+    box-shadow: var(--media-shadow);
+}

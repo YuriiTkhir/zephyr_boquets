@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Оформлення замовлення на крафтовий зефірний букет Zephyr у Львові.">
+    <title>Оформлення замовлення — Zephyr</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FAFAFA] text-[#3E2723] font-sans min-h-screen flex flex-col justify-between antialiased">
+    <div class="page flex flex-col min-h-screen">
+        
+        <!-- HEADER -->
+        <header class="sticky top-0 z-50 bg-[#FAFAFA]/95 backdrop-blur-sm text-[#3E2723] shadow-sm border-b border-stone-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="flex items-center gap-2 group transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#3E2723] rounded-lg px-1">
+                            <svg class="w-8 h-8 text-[#3E2723] group-hover:text-[#ffb6c1] transition-colors" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+                            </svg>
+                            <span class="font-serif text-2xl font-bold tracking-wide">Zephyr</span>
+                        </a>
+                    </div>
+
+                    <nav aria-label="Хлібні крихти" class="hidden md:flex items-center space-x-2 text-sm text-gray-500">
+                        <a href="index.html#catalog" class="hover:text-[#3E2723] transition-colors">Каталог букетів</a>
+                        <span>/</span>
+                        <span class="text-[#3E2723] font-semibold">Оформлення замовлення</span>
+                    </nav>
+
+                    <div>
+                        <a href="index.html" class="text-sm font-medium text-[#3E2723] hover:text-[#8D5B4C] transition-colors">
+                            ← Повернутися на головну
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main id="main" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+                
+                <!-- ЛІВА КОЛОНКА: Форма замовлення -->
+                <section class="lg:col-span-8 space-y-8">
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold font-serif leading-tight">
+                            Трохи радості, майже на підході...
+                        </h1>
+                        <p class="text-gray-600 mt-2">
+                            Лише кілька деталей, і ми подбаємо про найсолодшу доставку вашого зефірного букета по Львову.
+                        </p>
+                    </div>
+
+                    <form id="checkout-form" action="order-confirmation.html" method="get" class="space-y-8">
+                        <input type="hidden" id="selected-bouquet-input" name="bouquet" value="nizhnist">
+                        
+                        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-stone-100 space-y-4">
+                            <h2 class="text-xl font-bold font-serif border-b border-stone-100 pb-3">
+                                Контактні дані
+                            </h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="sm:col-span-2">
+                                    <label for="name" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Ім'я та прізвище</label>
+                                    <input type="text" id="name" name="name" required placeholder="Олена Ковальчук" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Телефон</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+380 67 123 4567" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Email</label>
+                                    <input type="email" id="email" name="email" required placeholder="olena@example.com" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-stone-100 space-y-4">
+                            <h2 class="text-xl font-bold font-serif border-b border-stone-100 pb-3">
+                                Адреса доставки (м. Львів)
+                            </h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="sm:col-span-2">
+                                    <label for="street" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Вулиця та номер будинку</label>
+                                    <input type="text" id="street" name="street" required placeholder="вул. Городоцька, 25" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
+                                </div>
+                                <div>
+                                    <label for="apartment" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Квартира / Офіс</label>
+                                    <input type="text" id="apartment" name="apartment" placeholder="кв. 14" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
+                                </div>
+                                <div>
+                                    <label for="city" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Місто</label>
+                                    <input type="text" id="city" name="city" required value="Львів" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
+                                </div>
+                                <div>
+                                    <label for="postal-code" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Поштовий індекс</label>
+                                    <input type="text" id="postal-code" name="postal-code" required placeholder="79000" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- ПРАВА КОЛОНКА: Картка замовлення з фото букета -->
+                <aside class="lg:col-span-4 sticky top-28">
+                    <div class="bg-white p-6 rounded-2xl shadow-md border border-stone-100 space-y-6">
+                        <h2 class="text-xl font-bold font-serif border-b border-stone-100 pb-3">
+                            Ваше замовлення
+                        </h2>
+
+                        <article class="flex items-center gap-4">
+                            <img 
+                                id="summary-img" 
+                                src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80" 
+                                alt="Букет Ніжність" 
+                                class="w-24 h-24 object-cover rounded-xl border border-stone-200 flex-shrink-0"
+                            />
+                            <div>
+                                <h3 id="summary-title" class="font-bold font-serif text-lg">Букет «Ніжність»</h3>
+                                <p id="summary-desc" class="text-xs text-gray-500 mt-0.5">Яблуко-смородина • 15 квітів</p>
+                                <p id="summary-unit-price" class="text-sm font-extrabold mt-1">1 250 грн</p>
+                            </div>
+                        </article>
+
+                        <div class="border-t border-stone-100 pt-4 space-y-2 text-sm">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Вартість букета</span>
+                                <span id="summary-subtotal">1 250 грн</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Доставка кур'єром (Львів)</span>
+                                <span>150 грн</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Термокупол та листівка</span>
+                                <span>50 грн</span>
+                            </div>
+                            <div class="border-t border-stone-100 pt-3 flex justify-between font-extrabold text-lg text-[#3E2723]">
+                                <span>Разом</span>
+                                <span id="summary-total">1 450 грн</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" form="checkout-form" class="block w-full text-center py-3.5 bg-[#FFD1DC] text-[#3E2723] font-semibold text-base rounded-lg hover:bg-[#ffb6c1] transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                            Підтвердити замовлення
+                        </button>
+                    </div>
+                </aside>
+
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer id="contacts" class="bg-[#3E2723] text-stone-200 font-sans pt-12 pb-8 border-t border-stone-800 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
+                    <div class="space-y-4">
+                        <a href="index.html" class="inline-flex items-center gap-2 text-white group">
+                            <svg class="w-8 h-8 text-[#FFD1DC]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+                            </svg>
+                            <span class="font-serif text-2xl font-bold tracking-wide">Zephyr</span>
+                        </a>
+                        <p class="text-sm text-stone-200 leading-relaxed pr-4">
+                            Створюємо солодкі емоції з натуральних інгредієнтів. Кожен букет — це витвір мистецтва, створений вручну у Львові.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-bold font-serif text-lg mb-4">Каталог</h3>
+                        <ul class="space-y-2.5 text-sm">
+                            <li><a href="index.html#catalog" class="hover:text-[#FFD1DC] transition-colors">Готові букети</a></li>
+                            <li><a href="index.html#custom-bouquet" class="hover:text-[#FFD1DC] transition-colors">Індивідуальні замовлення</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-bold font-serif text-lg mb-4">Інформація</h3>
+                        <ul class="space-y-2.5 text-sm">
+                            <li><a href="index.html#about" class="hover:text-[#FFD1DC] transition-colors">Як ми готуємо</a></li>
+                            <li><a href="index.html#contacts" class="hover:text-[#FFD1DC] transition-colors">Контакти та карта</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-white font-bold font-serif text-lg mb-4">Контакти студії</h3>
+                        <p class="text-sm text-stone-200">м. Львів, пл. Ринок, 14</p>
+                        <p class="text-sm text-stone-200 mt-1">Пн–Нд: 09:00 – 20:00</p>
+                        <p class="text-sm text-[#FFD1DC] mt-1">+38 (067) 123-45-67</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-stone-700 my-6"></div>
+                <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-stone-300">
+                    <p>© 2026 Zephyr. Всі права захищено.</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const bouquetsData = {
+            nizhnist: {
+                title: 'Букет «Ніжність»',
+                desc: 'Яблуко-смородина • 15 квітів',
+                price: 1250,
+                img: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80'
+            },
+            lavanda: {
+                title: 'Лавандова мрія',
+                desc: 'Чорниця-лаванда • 19 квітів',
+                price: 1400,
+                img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80'
+            },
+            oazys: {
+                title: 'Рожевий оазис',
+                desc: 'Полуниця-банан • 13 квітів',
+                price: 1100,
+                img: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=800&q=80'
+            },
+            polunytsya: {
+                title: 'Полуничне сяйво',
+                desc: 'Лісова полуниця • 25 квітів',
+                price: 1650,
+                img: 'https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=80'
+            },
+            malyna: {
+                title: 'Малиновий бриз',
+                desc: 'Стигла малина • 17 квітів',
+                price: 1350,
+                img: 'https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80'
+            },
+            vanil: {
+                title: 'Ванільна елегія',
+                desc: 'Бурбонська ваніль • 21 квітка',
+                price: 1500,
+                img: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80'
+            },
+            custom: {
+                title: 'Індивідуальний букет',
+                desc: 'Авторська композиція під замовлення',
+                price: 1500,
+                img: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80'
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const key = params.get('bouquet');
+        if (key && bouquetsData[key]) {
+            const item = bouquetsData[key];
+            const delivery = 150;
+            const packaging = 50;
+            const total = item.price + delivery + packaging;
+
+            const summaryImg = document.getElementById('summary-img');
+            summaryImg.src = item.img;
+            summaryImg.alt = item.title;
+
+            document.getElementById('selected-bouquet-input').value = key;
+            document.getElementById('summary-title').textContent = item.title;
+            document.getElementById('summary-desc').textContent = item.desc;
+            document.getElementById('summary-unit-price').textContent = `${item.price.toLocaleString('uk-UA')} грн`;
+            document.getElementById('summary-subtotal').textContent = `${item.price.toLocaleString('uk-UA')} грн`;
+            document.getElementById('summary-total').textContent = `${total.toLocaleString('uk-UA')} грн`;
+        }
+    </script>
+</body>
+</html>
