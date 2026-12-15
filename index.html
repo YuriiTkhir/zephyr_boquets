@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Крафтові зефірні букети Zephyr у Львові — солодкі подарунки ручної роботи з натурального ягідного пюре з доставкою.">
+    <meta name="keywords" content="зефірні букети Львів, солодкі букети ручної роботи, крафтовий зефір Zephyr, їстівні букети на замовлення">
+    <title>Zephyr — крафтові зефірні букети ручної роботи у Львові</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FAFAFA] text-[#3E2723] font-sans antialiased overflow-x-hidden">
+
+    <!-- ==================== 1. ШАПКА (HEADER) ==================== -->
+    <header class="sticky top-0 z-50 bg-[#FAFAFA]/95 backdrop-blur-sm text-[#3E2723] shadow-sm border-b border-stone-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Зліва: Логотип бренду -->
+                <div class="flex-shrink-0">
+                    <a href="#home" class="flex items-center gap-2 group transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#3E2723] rounded-lg px-1">
+                        <svg class="w-8 h-8 text-[#3E2723] group-hover:text-[#ffb6c1] transition-colors" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+                        </svg>
+                        <span class="font-serif text-2xl font-bold tracking-wide">Zephyr</span>
+                    </a>
+                </div>
+
+                <!-- По центру: Навігаційні посилання (Desktop) -->
+                <nav aria-label="Головна навігація" class="hidden md:flex items-center space-x-7">
+                    <a href="#benefits" class="font-medium text-[#3E2723] hover:text-[#8D5B4C] transition-colors duration-200 focus:outline-none focus:underline">Переваги</a>
+                    <a href="#catalog" class="font-medium text-[#3E2723] hover:text-[#8D5B4C] transition-colors duration-200 focus:outline-none focus:underline">Каталог</a>
+                    <a href="#about" class="font-medium text-[#3E2723] hover:text-[#8D5B4C] transition-colors duration-200 focus:outline-none focus:underline">Про нас</a>
+                    <a href="#reviews" class="font-medium text-[#3E2723] hover:text-[#8D5B4C] transition-colors duration-200 focus:outline-none focus:underline">Відгуки</a>
+                    <a href="#contacts" class="font-medium text-[#3E2723] hover:text-[#8D5B4C] transition-colors duration-200 focus:outline-none focus:underline">Контакти</a>
+                </nav>
+
+                <!-- Справа: CTA-кнопка, кошик та мобільне меню -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <a href="#custom-bouquet" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#3E2723] bg-[#FFD1DC] rounded-full shadow-sm hover:bg-[#ffb6c1] hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                        Зібрати свій букет
+                    </a>
+
+                    <a href="checkout.html?bouquet=nizhnist" id="header-cart-link" aria-label="Перейти до оформлення замовлення" class="relative p-2 text-[#3E2723] hover:bg-[#FFD1DC]/40 transition-colors focus:outline-none focus:ring-2 focus:ring-[#3E2723] rounded-full">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-badge" class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white bg-[#3E2723] rounded-full transform translate-x-1/3 -translate-y-1/3">
+                            1
+                        </span>
+                    </a>
+
+                    <button type="button" id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню навігації" class="md:hidden p-2 rounded-md text-[#3E2723] hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-[#3E2723] transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Випадаюче мобільне меню -->
+        <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden md:hidden bg-[#FAFAFA] border-t border-stone-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#benefits" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Переваги</a>
+            <a href="#catalog" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Каталог</a>
+            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Про нас</a>
+            <a href="#reviews" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Відгуки</a>
+            <a href="#contacts" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Контакти</a>
+            <div class="pt-2 sm:hidden">
+                <a href="#custom-bouquet" class="mobile-nav-link w-full inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#3E2723] bg-[#FFD1DC] rounded-full shadow-sm hover:bg-[#ffb6c1] transition-all">
+                    Зібрати свій букет
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ==================== 2. ГОЛОВНИЙ ЕКРАН (HERO) ==================== -->
+        <section id="home" class="bg-[#FAFAFA] py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <div class="flex flex-col items-start justify-center">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E2F0CB] text-[#3E2723] mb-4 shadow-sm">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 2a8 8 0 00-8 8c0 4.42 3.58 8 8 8s8-3.58 8-8a8 8 0 00-8-8zm-1 13.93A6.002 6.002 0 014 10c0-3.31 2.69-6 6-6s6 2.69 6 6a6.002 6.002 0 01-5 5.93V13a1 1 0 10-2 0v2.93z" clip-rule="evenodd"/>
+                            </svg>
+                            100% Натуральне ягідне пюре
+                        </span>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#3E2723] tracking-tight leading-tight mb-4 font-serif">
+                            Ексклюзивні зефірні букети ручної роботи
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-gray-700 leading-relaxed mb-8 max-w-xl">
+                            Вражайте близьких реалістичними квітами, які не зів’януть, а подарують ніжний ягідний смак. Безпечний склад, індивідуальний дизайн та дбайлива доставка по Львову.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                            <a href="#custom-bouquet" class="inline-flex items-center justify-center px-8 py-3.5 bg-[#3E2723] text-white font-medium text-base rounded-lg shadow-md hover:bg-[#52352f] hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Зібрати свій букет
+                                <svg class="w-5 h-5 ml-2 -mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </a>
+                            <a href="#catalog" class="inline-flex items-center justify-center px-6 py-3.5 bg-white text-[#3E2723] border border-stone-300 font-medium text-base rounded-lg hover:bg-[#FFD1DC]/30 hover:shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Переглянути каталог
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center w-full">
+                        <div class="relative w-full max-w-lg lg:max-w-none">
+                            <div class="absolute -inset-2 bg-[#FFD1DC]/40 rounded-3xl blur-xl -z-10 transform rotate-1"></div>
+                            <img 
+                                src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80" 
+                                alt="Пишний рожево-кремовий букет із півоній та троянд ручної роботи Zephyr" 
+                                class="w-full h-[380px] sm:h-[460px] object-cover rounded-2xl shadow-lg border border-stone-100"
+                                loading="eager"
+                                width="900"
+                                height="700"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ПЕРЕВАГИ (BENEFITS) ==================== -->
+        <section id="benefits" class="bg-[#FFD1DC]/15 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3E2723] tracking-tight font-serif">
+                        Чому обирають Zephyr
+                    </h2>
+                    <p class="mt-3 text-base sm:text-lg text-gray-700 max-w-xl mx-auto">
+                        Ми створюємо не просто солодкі подарунки, а незабутні враження та щирі посмішки
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <article class="flex flex-col items-center text-center p-6 bg-white/85 backdrop-blur-sm rounded-2xl border border-[#FFD1DC]/40 shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="w-16 h-16 rounded-2xl bg-[#FFD1DC]/40 flex items-center justify-center text-[#3E2723]">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#3E2723] font-serif mt-4 mb-2">Ручна робота</h3>
+                        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                            Кожна пелюстка відсаджується вручну майстрами-кондитерами без використання масових штампів.
+                        </p>
+                    </article>
+
+                    <article class="flex flex-col items-center text-center p-6 bg-white/85 backdrop-blur-sm rounded-2xl border border-[#FFD1DC]/40 shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="w-16 h-16 rounded-2xl bg-[#E2F0CB] flex items-center justify-center text-[#3E2723]">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#3E2723] font-serif mt-4 mb-2">100% Натурально</h3>
+                        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                            Використовуємо натуральне яблучне та ягідне пюре, пастеризований білок та природний агар-агар.
+                        </p>
+                    </article>
+
+                    <article class="flex flex-col items-center text-center p-6 bg-white/85 backdrop-blur-sm rounded-2xl border border-[#FFD1DC]/40 shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <div class="w-16 h-16 rounded-2xl bg-[#FFD1DC]/40 flex items-center justify-center text-[#3E2723]">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#3E2723] font-serif mt-4 mb-2">Доставка на точний час</h3>
+                        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                            Дбайливо доставимо ваш букет у герметичному захисному куполі кур’єром прямо в руки отримувачу у Львові.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. КАТАЛОГ БУКЕТІВ (CATALOG) ==================== -->
+        <section id="catalog" class="bg-[#FAFAFA] py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3E2723] tracking-tight font-serif">
+                        Популярні букети
+                    </h2>
+                    <p class="mt-3 text-base sm:text-lg text-gray-700 max-w-xl mx-auto">
+                        Обирайте готові солодкі композиції або замовте власну кольорову гаму
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Картка 1: Букет «Ніжність» -->
+                    <article class="bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col border border-stone-100">
+                        <div class="relative overflow-hidden group">
+                            <img 
+                                src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80" 
+                                alt="Букет Ніжність із пастельно-рожевих квітів" 
+                                class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" 
+                                loading="lazy" 
+                                width="800" 
+                                height="600" 
+                            />
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E2F0CB] text-[#3E2723] mb-3">100% Натурально</span>
+                                <h3 class="text-xl font-bold text-[#3E2723] font-serif leading-snug">Букет «Ніжність»</h3>
+                                <p class="text-sm text-gray-600 mt-1">Яблуко-смородина • 15 квітів</p>
+                                <p class="text-2xl font-extrabold text-[#3E2723] mt-2">1 250 <span class="text-base font-normal">грн</span></p>
+                            </div>
+                            <a href="checkout.html?bouquet=nizhnist" class="block text-center w-full mt-4 py-2.5 bg-[#3E2723] text-white font-medium text-sm rounded-lg hover:bg-[#52352f] hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Купити в 1 клік
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Картка 2: Лавандова мрія -->
+                    <article class="bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col border border-stone-100">
+                        <div class="relative overflow-hidden group">
+                            <img 
+                                src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80" 
+                                alt="Букет Лавандова мрія у бузково-рожевій гамі" 
+                                class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" 
+                                loading="lazy" 
+                                width="800" 
+                                height="600" 
+                            />
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E2F0CB] text-[#3E2723] mb-3">Хіт продажів</span>
+                                <h3 class="text-xl font-bold text-[#3E2723] font-serif leading-snug">Лавандова мрія</h3>
+                                <p class="text-sm text-gray-600 mt-1">Чорниця-лаванда • 19 квітів</p>
+                                <p class="text-2xl font-extrabold text-[#3E2723] mt-2">1 400 <span class="text-base font-normal">грн</span></p>
+                            </div>
+                            <a href="checkout.html?bouquet=lavanda" class="block text-center w-full mt-4 py-2.5 bg-[#3E2723] text-white font-medium text-sm rounded-lg hover:bg-[#52352f] hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Купити в 1 клік
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Картка 3: Рожевий оазис -->
+                    <article class="bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col border border-stone-100">
+                        <div class="relative overflow-hidden group">
+                            <img 
+                                src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=800&q=80" 
+                                alt="Букет Рожевий оазис зі світло-рожевих троянд і півоній" 
+                                class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" 
+                                loading="lazy" 
+                                width="800" 
+                                height="600" 
+                            />
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E2F0CB] text-[#3E2723] mb-3">100% Натурально</span>
+                                <h3 class="text-xl font-bold text-[#3E2723] font-serif leading-snug">Рожевий оазис</h3>
+                                <p class="text-sm text-gray-600 mt-1">Полуниця-банан • 13 квітів</p>
+                                <p class="text-2xl font-extrabold text-[#3E2723] mt-2">1 100 <span class="text-base font-normal">грн</span></p>
+                            </div>
+                            <a href="checkout.html?bouquet=oazys" class="block text-center w-full mt-4 py-2.5 bg-[#3E2723] text-white font-medium text-sm rounded-lg hover:bg-[#52352f] hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Купити в 1 клік
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Картка 4: Полуничне сяйво -->
+                    <article class="bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col border border-stone-100">
+                        <div class="relative overflow-hidden group">
+                            <img 
+                                src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=80" 
+                                alt="Букет Полуничне сяйво у насичених рожевих відтінках" 
+                                class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" 
+                                loading="lazy" 
+                                width="800" 
+                                height="600" 
+                            />
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E2F0CB] text-[#3E2723] mb-3">Преміум розмір</span>
+                                <h3 class="text-xl font-bold text-[#3E2723] font-serif leading-snug">Полуничне сяйво</h3>
+                                <p class="text-sm text-gray-600 mt-1">Лісова полуниця • 25 квітів</p>
+                                <p class="text-2xl font-extrabold text-[#3E2723] mt-2">1 650 <span class="text-base font-normal">грн</span></p>
+                            </div>
+                            <a href="checkout.html?bouquet=polunytsya" class="block text-center w-full mt-4 py-2.5 bg-[#3E2723] text-white font-medium text-sm rounded-lg hover:bg-[#52352f] hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Купити в 1 клік
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Картка 5: Малиновий бриз -->
+                    <article class="bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col border border-stone-100">
+                        <div class="relative overflow-hidden group">
+                            <img 
+                                src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80" 
+                                alt="Букет Малиновий бриз із ніжних рожево-малинових квітів" 
+                                class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" 
+                                loading="lazy" 
+                                width="800" 
+                                height="600" 
+                            />
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E2F0CB] text-[#3E2723] mb-3">100% Натурально</span>
+                                <h3 class="text-xl font-bold text-[#3E2723] font-serif leading-snug">Малиновий бриз</h3>
+                                <p class="text-sm text-gray-600 mt-1">Стигла малина • 17 квітів</p>
+                                <p class="text-2xl font-extrabold text-[#3E2723] mt-2">1 350 <span class="text-base font-normal">грн</span></p>
+                            </div>
+                            <a href="checkout.html?bouquet=malyna" class="block text-center w-full mt-4 py-2.5 bg-[#3E2723] text-white font-medium text-sm rounded-lg hover:bg-[#52352f] hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Купити в 1 клік
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Картка 6: Ванільна елегія -->
+                    <article class="bg-white rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col border border-stone-100">
+                        <div class="relative overflow-hidden group">
+                            <img 
+                                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80" 
+                                alt="Букет Ванільна елегія у світлих кремово-пастельних тонах" 
+                                class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" 
+                                loading="lazy" 
+                                width="800" 
+                                height="600" 
+                            />
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E2F0CB] text-[#3E2723] mb-3">100% Натурально</span>
+                                <h3 class="text-xl font-bold text-[#3E2723] font-serif leading-snug">Ванільна елегія</h3>
+                                <p class="text-sm text-gray-600 mt-1">Бурбонська ваніль • 21 квітка</p>
+                                <p class="text-2xl font-extrabold text-[#3E2723] mt-2">1 500 <span class="text-base font-normal">грн</span></p>
+                            </div>
+                            <a href="checkout.html?bouquet=vanil" class="block text-center w-full mt-4 py-2.5 bg-[#3E2723] text-white font-medium text-sm rounded-lg hover:bg-[#52352f] hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Купити в 1 клік
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ПРО НАС + ВБУДОВАНЕ YOUTUBE-ВІДЕО (МЕДІАІНТЕГРАЦІЯ №1) ==================== -->
+        <section id="about" class="bg-white py-16 border-y border-stone-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3E2723] tracking-tight font-serif">
+                        Як народжується кожен букет
+                    </h2>
+                    <p class="mt-3 text-base sm:text-lg text-gray-700 max-w-2xl mx-auto">
+                        Подивіться, як майстри створюють реалістичні півонії та троянди з повітряного ягідного зефіру
+                    </p>
+                </div>
+
+                <!-- 3 етапи виробництва -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-stone-200/80">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#3E2723] text-white font-bold text-sm mb-3">1</span>
+                        <h3 class="text-lg font-bold font-serif mb-2">Варимо ягідну основу</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">Готуємо пюре зі свіжих ягід та яблук сорту Симиренко, збиваємо до стійких піків із натуральним агар-агаром.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-stone-200/80">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#3E2723] text-white font-bold text-sm mb-3">2</span>
+                        <h3 class="text-lg font-bold font-serif mb-2">Відсаджуємо пелюстки</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">За допомогою кондитерських насадок формуємо кожну квітку вручну та залишаємо стабілізуватися на 12 годин.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-stone-200/80">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#3E2723] text-white font-bold text-sm mb-3">3</span>
+                        <h3 class="text-lg font-bold font-serif mb-2">Збираємо у флористичний букет</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">Формуємо композицію у дизайнерському папері та герметично захищаємо прозорою плівкою від пилу і вологи.</p>
+                    </div>
+                </div>
+
+                <!-- ==================== ПОЧАТОК МЕДІАІНТЕГРАЦІЇ №1: YOUTUBE IFRAME ==================== -->
+                <figure class="media-frame-wrapper mx-auto overflow-hidden border border-stone-200 bg-stone-900">
+                    <div class="aspect-video w-full">
+                        <iframe 
+                            class="w-full h-full block"
+                            src="https://www.youtube.com/embed/8MkNpNmMZvg" 
+                            title="Відео майстер-класу: технологія створення зефірних квітів та букетів ручної роботи"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <figcaption class="px-4 py-2.5 bg-[#FAFAFA] text-xs text-gray-700 border-t border-stone-200 text-center">
+                        Майстер-клас із відсаджування зефірних троянд та півоній у студії Zephyr
+                    </figcaption>
+                </figure>
+                <!-- ==================== КІНЕЦЬ МЕДІАІНТЕГРАЦІЇ №1 ==================== -->
+            </div>
+        </section>
+
+        <!-- ==================== 6. СОЦІАЛЬНІ ДОКАЗИ / ВІДГУКИ (TESTIMONIALS) ==================== -->
+        <section id="reviews" class="bg-[#FFD1DC]/15 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3E2723] tracking-tight font-serif">
+                        Відгуки наших клієнтів
+                    </h2>
+                    <p class="mt-3 text-base sm:text-lg text-gray-700 max-w-xl mx-auto">
+                        Щирі емоції тих, хто вже дарував солодкі букети Zephyr
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <article class="p-6 bg-white rounded-2xl shadow-sm border border-[#FFD1DC]/50 flex flex-col justify-between">
+                        <div>
+                            <div class="text-[#3E2723] text-lg mb-3" aria-label="Оцінка 5 з 5 зірок">★★★★★</div>
+                            <p class="text-gray-700 text-sm sm:text-base leading-relaxed italic">
+                                «Замовляла букет "Лавандова мрія" для мами на день народження. Вона спочатку подумала, що це живі квіти! А коли спробували з чаєм — це просто захват, не приторний і дуже ніжний».
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-stone-100">
+                            <p class="font-bold font-serif text-[#3E2723]">Олена Ковальчук</p>
+                            <p class="text-xs text-gray-600">м. Львів</p>
+                        </div>
+                    </article>
+
+                    <article class="p-6 bg-white rounded-2xl shadow-sm border border-[#FFD1DC]/50 flex flex-col justify-between">
+                        <div>
+                            <div class="text-[#3E2723] text-lg mb-3" aria-label="Оцінка 5 з 5 зірок">★★★★★</div>
+                            <p class="text-gray-700 text-sm sm:text-base leading-relaxed italic">
+                                «Кур’єр привіз букет рівно на 10:00 ранку, як і домовлялися. Упаковка дуже охайна, квіти доїхали ідеально цілими. Дружина була в захваті від такої альтернативи звичайним трояндам».
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-stone-100">
+                            <p class="font-bold font-serif text-[#3E2723]">Максим Дем’янчук</p>
+                            <p class="text-xs text-gray-600">м. Львів</p>
+                        </div>
+                    </article>
+
+                    <article class="p-6 bg-white rounded-2xl shadow-sm border border-[#FFD1DC]/50 flex flex-col justify-between">
+                        <div>
+                            <div class="text-[#3E2723] text-lg mb-3" aria-label="Оцінка 5 з 5 зірок">★★★★★</div>
+                            <p class="text-gray-700 text-sm sm:text-base leading-relaxed italic">
+                                «Брали три букети для вчителів на свято. Дуже сподобалося, що можна обрати смак — смородина з яблуком має приємну кислинку. Обов’язково замовимо ще!»
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-stone-100">
+                            <p class="font-bold font-serif text-[#3E2723]">Ірина Савченко</p>
+                            <p class="text-xs text-gray-600">м. Львів</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. ЗАКЛИК ДО ДІЇ — ФОРМА ЗАМОВЛЕННЯ (CTA) ==================== -->
+        <section id="custom-bouquet" class="bg-[#FAFAFA] py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-2xl shadow-lg border border-[#FFD1DC]/60 p-6 sm:p-10">
+                    <div class="text-center mb-8">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#FFD1DC]/60 text-[#3E2723] mb-3">
+                            Швидке замовлення
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#3E2723] font-serif">
+                            Зберіть свій ідеальний зефірний букет
+                        </h2>
+                        <p class="mt-2 text-sm sm:text-base text-gray-700">
+                            Оберіть композицію та залиште контакти — кондитер зв’яжеться з вами за 15 хвилин
+                        </p>
+                    </div>
+
+                    <form id="order-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Попередній перегляд обраного букета -->
+                        <div class="sm:col-span-2 flex items-center gap-4 p-4 rounded-xl bg-[#FAFAFA] border border-stone-200">
+                            <img 
+                                id="preview-img" 
+                                src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80" 
+                                alt="Букет Ніжність" 
+                                class="w-20 h-20 rounded-xl object-cover border border-stone-200 flex-shrink-0" 
+                            />
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Обрана композиція</span>
+                                <h3 id="preview-title" class="text-lg font-bold font-serif text-[#3E2723]">Букет «Ніжність»</h3>
+                                <p id="preview-meta" class="text-sm text-gray-700">Яблуко-смородина • 15 квітів — <strong>1 250 грн</strong></p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="client-name" class="block text-sm font-medium text-[#3E2723] mb-1.5">Ваше ім’я</label>
+                            <input type="text" id="client-name" name="name" required placeholder="Наприклад, Анна" class="w-full px-4 py-3 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-[#3E2723] focus:ring-2 focus:ring-[#3E2723]" />
+                        </div>
+
+                        <div>
+                            <label for="client-phone" class="block text-sm font-medium text-[#3E2723] mb-1.5">Номер телефону</label>
+                            <input type="tel" id="client-phone" name="phone" required placeholder="+38 (0__) ___-__-__" class="w-full px-4 py-3 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-[#3E2723] focus:ring-2 focus:ring-[#3E2723]" />
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label for="bouquet-choice" class="block text-sm font-medium text-[#3E2723] mb-1.5">Бажаний букет або смак</label>
+                            <select id="bouquet-choice" name="bouquet" class="w-full px-4 py-3 rounded-lg border border-stone-300 text-sm bg-white focus:outline-none focus:border-[#3E2723] focus:ring-2 focus:ring-[#3E2723]">
+                                <option value="nizhnist">Букет «Ніжність» (1 250 грн)</option>
+                                <option value="lavanda">Лавандова мрія (1 400 грн)</option>
+                                <option value="oazys">Рожевий оазис (1 100 грн)</option>
+                                <option value="polunytsya">Полуничне сяйво (1 650 грн)</option>
+                                <option value="malyna">Малиновий бриз (1 350 грн)</option>
+                                <option value="vanil">Ванільна елегія (1 500 грн)</option>
+                                <option value="custom">Індивідуальний дизайн (підбір з майстром)</option>
+                            </select>
+                        </div>
+
+                        <div class="sm:col-span-2 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 py-3.5 px-6 bg-[#3E2723] text-white font-semibold text-base rounded-lg shadow-md hover:bg-[#52352f] hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Надіслати швидку заявку
+                            </button>
+                            <a href="checkout.html?bouquet=nizhnist" id="full-checkout-link" class="inline-flex items-center justify-center py-3.5 px-6 bg-[#FFD1DC] text-[#3E2723] font-semibold text-base rounded-lg hover:bg-[#ffb6c1] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
+                                Повне оформлення →
+                            </a>
+                        </div>
+                    </form>
+                    <p id="order-success" role="status" class="hidden mt-4 p-4 rounded-lg bg-[#E2F0CB] text-[#3E2723] text-sm font-medium text-center">
+                        Дякуємо! Вашу заявку прийнято. Майстер Zephyr зателефонує вам найближчим часом.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. КОНТАКТИ, GOOGLE MAPS ТА ІНФОРМЕР ПОГОДИ (МЕДІАІНТЕГРАЦІЇ №2 І №3) ==================== -->
+        <section id="contacts" class="bg-white py-16 border-t border-stone-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#3E2723] font-serif">
+                        Де нас знайти та умови доставки
+                    </h2>
+                    <p class="mt-3 text-base sm:text-lg text-gray-700 max-w-2xl mx-auto">
+                        Самовивіз із нашої кондитерської студії у центрі Львова або дбайлива кур’єрська доставка
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-stone-200">
+                            <h3 class="text-xl font-bold font-serif text-[#3E2723] mb-4">Контакти студії</h3>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li><strong>Адреса:</strong> м. Львів, пл. Ринок, 14 (вхід з дворика)</li>
+                                <li><strong>Графік роботи:</strong> Пн–Нд, 09:00 – 20:00</li>
+                                <li><strong>Телефон:</strong> <a href="tel:+380671234567" class="underline hover:text-[#8D5B4C]">+38 (067) 123-45-67</a></li>
+                                <li><strong>Email:</strong> <a href="mailto:hello@zephyrbouquets.ua" class="underline hover:text-[#8D5B4C]">hello@zephyrbouquets.ua</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- ==================== ПОЧАТОК МЕДІАІНТЕГРАЦІЇ №3: ІНФОРМЕР ПОГОДИ (<aside>) ==================== -->
+                        <aside aria-label="Інформер погоди у Львові для планування доставки" class="p-5 rounded-2xl bg-[#FFD1DC]/25 border border-[#FFD1DC]/70">
+                            <h3 class="text-base font-bold font-serif text-[#3E2723] mb-2">
+                                Погода у Львові (для доставки)
+                            </h3>
+                            <p class="text-xs text-gray-700 mb-3">
+                                Натуральний зефір чутливий до спеки та вологи — ми підбираємо термоупаковку відповідно до температури на вулиці:
+                            </p>
+                            <a class="weatherwidget-io" href="https://forecast7.com/uk/49d8424d03/lviv/" data-label_1="ЛЬВІВ" data-label_2="ПОГОДА" data-theme="pure">ЛЬВІВ ПОГОДА</a>
+                            <script async src="https://weatherwidget.io/js/widget.min.js"></script>
+                        </aside>
+                        <!-- ==================== КІНЕЦЬ МЕДІАІНТЕГРАЦІЇ №3 ==================== -->
+                    </div>
+
+                    <!-- ==================== ПОЧАТОК МЕДІАІНТЕГРАЦІЇ №2: КАРТА GOOGLE MAPS ==================== -->
+                    <figure class="lg:col-span-2 w-full overflow-hidden rounded-2xl shadow-lg border border-stone-200 m-0">
+                        <iframe 
+                            class="w-full h-80 sm:h-96 block"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2573.076015329443!2d24.02906437689894!3d49.84102833105579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add6d1d30d387%3A0x60417f70b67e1d1c!2z0L_Qu9C-0YnQsCDQoNC40L3QvtC6LCAxNCwg0JvRjNCy0ZbQsiwg0JvRjNCy0ZbQstGB0YzQutCwINC-0LHQu9Cw0YHRgtGMLCA3OTAwMA!5e0!3m2!1suk!2sua!4v1710000000000!5m2!1suk!2sua" 
+                            title="Інтерактивна карта розташування кондитерської студії Zephyr у місті Львів"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <figcaption class="px-4 py-2.5 bg-[#FAFAFA] text-xs text-gray-700 border-t border-stone-200">
+                            Студія крафтових зефірних букетів Zephyr — м. Львів, пл. Ринок, 14
+                        </figcaption>
+                    </figure>
+                    <!-- ==================== КІНЕЦЬ МЕДІАІНТЕГРАЦІЇ №2 ==================== -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 9. ПІДВАЛ (FOOTER) ==================== -->
+    <footer class="bg-[#3E2723] text-stone-200 font-sans pt-12 pb-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
+                <div class="space-y-4">
+                    <a href="#home" class="inline-flex items-center gap-2 text-white group focus:outline-none focus:ring-2 focus:ring-[#FFD1DC] rounded-lg p-1">
+                        <svg class="w-8 h-8 text-[#FFD1DC]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+                        </svg>
+                        <span class="font-serif text-2xl font-bold tracking-wide">Zephyr</span>
+                    </a>
+                    <p class="text-sm text-stone-200 leading-relaxed pr-4">
+                        Створюємо солодкі емоції з натуральних інгредієнтів. Кожен букет — це витвір мистецтва, створений вручну у Львові.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold font-serif text-lg mb-4 tracking-wide">Каталог</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#catalog" class="hover:text-[#FFD1DC] transition-colors">Готові букети</a></li>
+                        <li><a href="checkout.html?bouquet=custom" class="hover:text-[#FFD1DC] transition-colors">Індивідуальні замовлення</a></li>
+                        <li><a href="#benefits" class="hover:text-[#FFD1DC] transition-colors">Натуральний склад</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold font-serif text-lg mb-4 tracking-wide">Інформація</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#about" class="hover:text-[#FFD1DC] transition-colors">Як ми готуємо</a></li>
+                        <li><a href="#reviews" class="hover:text-[#FFD1DC] transition-colors">Відгуки клієнтів</a></li>
+                        <li><a href="#contacts" class="hover:text-[#FFD1DC] transition-colors">Контакти та карта</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold font-serif text-lg mb-4 tracking-wide">Отримуйте новини</h3>
+                    <p class="text-sm text-stone-200 mb-4">Підпишіться на сезонні колекції та знижки до свят.</p>
+                    <form id="newsletter-form" class="space-y-2.5">
+                        <label for="footer-email" class="sr-only">Ваш e-mail</label>
+                        <input id="footer-email" type="email" placeholder="Ваш e-mail" required class="w-full px-4 py-2.5 bg-stone-900/70 border border-stone-600 rounded-lg text-sm text-white placeholder-stone-300 focus:outline-none focus:border-[#FFD1DC] focus:ring-2 focus:ring-[#FFD1DC]" />
+                        <button type="submit" class="w-full px-4 py-2.5 bg-[#FFD1DC] text-[#3E2723] font-semibold text-sm rounded-lg hover:bg-[#ffb6c1] transition-all focus:outline-none focus:ring-2 focus:ring-[#FFD1DC]">
+                            Підписатися
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" role="status" class="hidden mt-2 text-xs text-[#E2F0CB]">Дякуємо за підписку!</p>
+                </div>
+            </div>
+
+            <div class="border-t border-stone-700 my-6"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-stone-300 space-y-4 sm:space-y-0">
+                <p>© 2026 Zephyr. Всі права захищено.</p>
+                <div class="flex items-center space-x-6">
+                    <a href="#home" class="hover:text-[#FFD1DC] transition-colors">Політика конфіденційності</a>
+                    <a href="#home" class="hover:text-[#FFD1DC] transition-colors">Умови використання</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const bouquetsPreview = {
+            nizhnist: {
+                title: 'Букет «Ніжність»',
+                meta: 'Яблуко-смородина • 15 квітів — 1 250 грн',
+                img: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80'
+            },
+            lavanda: {
+                title: 'Лавандова мрія',
+                meta: 'Чорниця-лаванда • 19 квітів — 1 400 грн',
+                img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80'
+            },
+            oazys: {
+                title: 'Рожевий оазис',
+                meta: 'Полуниця-банан • 13 квітів — 1 100 грн',
+                img: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=800&q=80'
+            },
+            polunytsya: {
+                title: 'Полуничне сяйво',
+                meta: 'Лісова полуниця • 25 квітів — 1 650 грн',
+                img: 'https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=80'
+            },
+            malyna: {
+                title: 'Малиновий бриз',
+                meta: 'Стигла малина • 17 квітів — 1 350 грн',
+                img: 'https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80'
+            },
+            vanil: {
+                title: 'Ванільна елегія',
+                meta: 'Бурбонська ваніль • 21 квітка — 1 500 грн',
+                img: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80'
+            },
+            custom: {
+                title: 'Індивідуальний букет',
+                meta: 'Авторська композиція під замовлення — від 1 500 грн',
+                img: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80'
+            }
+        };
+
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuButton.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuButton.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuButton.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        const bouquetSelect = document.getElementById('bouquet-choice');
+        const fullCheckoutLink = document.getElementById('full-checkout-link');
+        const headerCartLink = document.getElementById('header-cart-link');
+        const previewImg = document.getElementById('preview-img');
+        const previewTitle = document.getElementById('preview-title');
+        const previewMeta = document.getElementById('preview-meta');
+
+        if (bouquetSelect) {
+            bouquetSelect.addEventListener('change', () => {
+                const key = bouquetSelect.value;
+                const url = `checkout.html?bouquet=${encodeURIComponent(key)}`;
+                if (fullCheckoutLink) fullCheckoutLink.href = url;
+                if (headerCartLink) headerCartLink.href = url;
+
+                const selected = bouquetsPreview[key];
+                if (selected && previewImg && previewTitle && previewMeta) {
+                    previewImg.src = selected.img;
+                    previewImg.alt = selected.title;
+                    previewTitle.textContent = selected.title;
+                    previewMeta.textContent = selected.meta;
+                }
+            });
+        }
+
+        const orderForm = document.getElementById('order-form');
+        const orderSuccess = document.getElementById('order-success');
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            orderSuccess.classList.remove('hidden');
+            orderForm.reset();
+        });
+
+        const newsletterForm = document.getElementById('newsletter-form');
+        const newsletterMsg = document.getElementById('newsletter-msg');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            newsletterMsg.classList.remove('hidden');
+            newsletterForm.reset();
+        });
+    </script>
+</body>
+</html>
