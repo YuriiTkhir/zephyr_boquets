@@ -6,7 +6,7 @@
     <meta name="description" content="Крафтові зефірні букети Zephyr у Львові — солодкі подарунки ручної роботи з натурального ягідного пюре з доставкою.">
     <meta name="keywords" content="зефірні букети Львів, солодкі букети ручної роботи, крафтовий зефір Zephyr, їстівні букети на замовлення">
     <title>Zephyr — крафтові зефірні букети ручної роботи у Львові</title>
-    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -76,6 +76,7 @@
             <a href="#catalog" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Каталог</a>
             <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Про нас</a>
             <a href="#reviews" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Відгуки</a>
+            <a href="#feedback" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Зворотний зв'язок</a>
             <a href="#contacts" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-[#3E2723] hover:bg-[#FFD1DC]/30">Контакти</a>
             <div class="pt-2 sm:hidden">
                 <a href="#custom-bouquet" class="mobile-nav-link w-full inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#3E2723] bg-[#FFD1DC] rounded-full shadow-sm hover:bg-[#ffb6c1] transition-all">
@@ -354,7 +355,7 @@
             </div>
         </section>
 
-        <!-- ==================== 5. ПРО НАС + ВБУДОВАНЕ YOUTUBE-ВІДЕО (МЕДІАІНТЕГРАЦІЯ №1) ==================== -->
+        <!-- ==================== 5. ПРО НАС + ВБУДОВАНЕ YOUTUBE-ВІДЕО ==================== -->
         <section id="about" class="bg-white py-16 border-y border-stone-200/70">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-12">
@@ -385,7 +386,6 @@
                     </div>
                 </div>
 
-                <!-- ==================== ПОЧАТОК МЕДІАІНТЕГРАЦІЇ №1: YOUTUBE IFRAME ==================== -->
                 <figure class="media-frame-wrapper mx-auto overflow-hidden border border-stone-200 bg-stone-900">
                     <div class="aspect-video w-full">
                         <iframe 
@@ -402,7 +402,6 @@
                         Майстер-клас із відсаджування зефірних троянд та півоній у студії Zephyr
                     </figcaption>
                 </figure>
-                <!-- ==================== КІНЕЦЬ МЕДІАІНТЕГРАЦІЇ №1 ==================== -->
             </div>
         </section>
 
@@ -461,7 +460,7 @@
             </div>
         </section>
 
-        <!-- ==================== 7. ЗАКЛИК ДО ДІЇ — ФОРМА ЗАМОВЛЕННЯ (CTA) ==================== -->
+        <!-- ==================== 7. ШВИДКЕ ЗАМОВЛЕННЯ БУКЕТА (CTA) ==================== -->
         <section id="custom-bouquet" class="bg-[#FAFAFA] py-16">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="bg-white rounded-2xl shadow-lg border border-[#FFD1DC]/60 p-6 sm:p-10">
@@ -532,7 +531,125 @@
             </div>
         </section>
 
-        <!-- ==================== 8. КОНТАКТИ, GOOGLE MAPS ТА ІНФОРМЕР ПОГОДИ (МЕДІАІНТЕГРАЦІЇ №2 І №3) ==================== -->
+        <!-- ==================== 8. АДАПТИВНА ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ (ЛР №9) ==================== -->
+        <section id="feedback" class="py-16 px-4 sm:px-6 lg:px-8 bg-[#FFD1DC]/15 border-t border-stone-200/70 text-[#3E2723]">
+            <div class="mx-auto max-w-3xl rounded-2xl bg-white p-6 sm:p-10 shadow-sm border border-[#3E2723]/10">
+                <div class="mb-8 text-center">
+                    <span class="inline-block rounded-full bg-[#E2F0CB] px-4 py-1 text-xs font-semibold uppercase tracking-wider">
+                        Зворотний зв'язок
+                    </span>
+                    <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold">Залишилися запитання щодо букета?</h2>
+                    <p class="mt-2 text-sm sm:text-base text-[#3E2723]/75">
+                        Заповніть форму нижче — ми допоможемо підібрати смак зефіру та оформити доставку по Львову.
+                    </p>
+                </div>
+
+                <form id="feedbackForm" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Поле 1: Ім'я -->
+                    <div>
+                        <label for="username" class="block text-sm font-semibold mb-1.5">Ваше ім'я *</label>
+                        <div class="relative">
+                            <input type="text" id="username" name="username" autocomplete="name"
+                                aria-describedby="usernameError" aria-invalid="false"
+                                placeholder="Наприклад, Ірина"
+                                class="w-full min-h-[48px] rounded-lg border border-gray-300 bg-white px-4 pr-10 py-3 text-base
+                                       transition-colors hover:border-[#3E2723]/50 focus-visible:outline-none
+                                       focus-visible:border-[#3E2723] focus-visible:ring-2 focus-visible:ring-[#FFD1DC]" />
+                            <span id="usernameSuccess" aria-hidden="true"
+                                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-green-600 font-bold">✓</span>
+                        </div>
+                        <p id="usernameError" role="alert" class="hidden mt-1.5 text-sm text-red-600">
+                            Введіть коректне ім'я (мінімум 2 символи).
+                        </p>
+                    </div>
+
+                    <!-- Поле 2: Електронна пошта -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold mb-1.5">Електронна пошта *</label>
+                        <div class="relative">
+                            <input type="email" id="email" name="email" autocomplete="email"
+                                aria-describedby="emailError" aria-invalid="false"
+                                placeholder="user@gmail.com"
+                                class="w-full min-h-[48px] rounded-lg border border-gray-300 bg-white px-4 pr-10 py-3 text-base
+                                       transition-colors hover:border-[#3E2723]/50 focus-visible:outline-none
+                                       focus-visible:border-[#3E2723] focus-visible:ring-2 focus-visible:ring-[#FFD1DC]" />
+                            <span id="emailSuccess" aria-hidden="true"
+                                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-green-600 font-bold">✓</span>
+                        </div>
+                        <p id="emailError" role="alert" class="hidden mt-1.5 text-sm text-red-600">
+                            Введіть коректну електронну адресу (наприклад, user@gmail.com).
+                        </p>
+                    </div>
+
+                    <!-- Поле 3: Номер телефону -->
+                    <div class="md:col-span-2">
+                        <label for="phone" class="block text-sm font-semibold mb-1.5">Номер телефону *</label>
+                        <div class="relative">
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
+                                aria-describedby="phoneHint phoneError" aria-invalid="false"
+                                placeholder="+380501234567"
+                                class="w-full min-h-[48px] rounded-lg border border-gray-300 bg-white px-4 pr-10 py-3 text-base
+                                       transition-colors hover:border-[#3E2723]/50 focus-visible:outline-none
+                                       focus-visible:border-[#3E2723] focus-visible:ring-2 focus-visible:ring-[#FFD1DC]" />
+                            <span id="phoneSuccess" aria-hidden="true"
+                                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-green-600 font-bold">✓</span>
+                        </div>
+                        <p id="phoneHint" class="mt-1 text-xs text-[#3E2723]/65">
+                            Формат: +380XXXXXXXXX (наприклад, +380501234567).
+                        </p>
+                        <p id="phoneError" role="alert" class="hidden mt-1 text-sm text-red-600">
+                            Введіть номер у форматі +380XXXXXXXXX (12 цифр після +).
+                        </p>
+                    </div>
+
+                    <!-- Поле 4: Повідомлення -->
+                    <div class="md:col-span-2">
+                        <label for="message" class="block text-sm font-semibold mb-1.5">Повідомлення *</label>
+                        <div class="relative">
+                            <textarea id="message" name="message" rows="4"
+                                aria-describedby="messageError" aria-invalid="false"
+                                placeholder="Опишіть бажаний розмір букета, смаки зефіру або дату події..."
+                                class="w-full rounded-lg border border-gray-300 bg-white px-4 pr-10 py-3 text-base
+                                       transition-colors hover:border-[#3E2723]/50 focus-visible:outline-none
+                                       focus-visible:border-[#3E2723] focus-visible:ring-2 focus-visible:ring-[#FFD1DC]"></textarea>
+                            <span id="messageSuccess" aria-hidden="true"
+                                class="hidden absolute right-3 top-3 text-green-600 font-bold">✓</span>
+                        </div>
+                        <p id="messageError" role="alert" class="hidden mt-1.5 text-sm text-red-600">
+                            Повідомлення повинно містити щонайменше 10 символів.
+                        </p>
+                    </div>
+
+                    <!-- Поле 5: Чекбокс згоди -->
+                    <div class="md:col-span-2">
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="agreement" name="agreement"
+                                aria-describedby="agreementError" aria-invalid="false"
+                                class="mt-1 h-5 w-5 rounded border-gray-300 text-[#3E2723]
+                                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3E2723]" />
+                            <label for="agreement" class="text-sm leading-snug text-[#3E2723]/85 cursor-pointer">
+                                Я погоджуюся з політикою конфіденційності та даю згоду на обробку персональних даних *
+                            </label>
+                        </div>
+                        <p id="agreementError" role="alert" class="hidden mt-1.5 text-sm text-red-600">
+                            Необхідно підтвердити згоду з політикою конфіденційності.
+                        </p>
+                    </div>
+
+                    <!-- Кнопка надсилання -->
+                    <div class="md:col-span-2 pt-2">
+                        <button type="submit" id="submitBtn"
+                            class="w-full sm:w-auto min-h-[48px] rounded-lg bg-[#3E2723] px-8 py-3 text-base font-semibold
+                                   text-white transition-colors hover:bg-[#5D4037] focus-visible:outline-none
+                                   focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3E2723]">
+                            Надіслати повідомлення
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== 9. КОНТАКТИ, GOOGLE MAPS ТА ІНФОРМЕР ПОГОДИ ==================== -->
         <section id="contacts" class="bg-white py-16 border-t border-stone-200/80">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-12">
@@ -556,7 +673,6 @@
                             </ul>
                         </div>
 
-                        <!-- ==================== ПОЧАТОК МЕДІАІНТЕГРАЦІЇ №3: ІНФОРМЕР ПОГОДИ (<aside>) ==================== -->
                         <aside aria-label="Інформер погоди у Львові для планування доставки" class="p-5 rounded-2xl bg-[#FFD1DC]/25 border border-[#FFD1DC]/70">
                             <h3 class="text-base font-bold font-serif text-[#3E2723] mb-2">
                                 Погода у Львові (для доставки)
@@ -567,10 +683,8 @@
                             <a class="weatherwidget-io" href="https://forecast7.com/uk/49d8424d03/lviv/" data-label_1="ЛЬВІВ" data-label_2="ПОГОДА" data-theme="pure">ЛЬВІВ ПОГОДА</a>
                             <script async src="https://weatherwidget.io/js/widget.min.js"></script>
                         </aside>
-                        <!-- ==================== КІНЕЦЬ МЕДІАІНТЕГРАЦІЇ №3 ==================== -->
                     </div>
 
-                    <!-- ==================== ПОЧАТОК МЕДІАІНТЕГРАЦІЇ №2: КАРТА GOOGLE MAPS ==================== -->
                     <figure class="lg:col-span-2 w-full overflow-hidden rounded-2xl shadow-lg border border-stone-200 m-0">
                         <iframe 
                             class="w-full h-80 sm:h-96 block"
@@ -583,13 +697,12 @@
                             Студія крафтових зефірних букетів Zephyr — м. Львів, пл. Ринок, 14
                         </figcaption>
                     </figure>
-                    <!-- ==================== КІНЕЦЬ МЕДІАІНТЕГРАЦІЇ №2 ==================== -->
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ==================== 9. ПІДВАЛ (FOOTER) ==================== -->
+    <!-- ==================== 10. ПІДВАЛ (FOOTER) ==================== -->
     <footer class="bg-[#3E2723] text-stone-200 font-sans pt-12 pb-8 border-t border-stone-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
@@ -619,6 +732,7 @@
                     <ul class="space-y-2.5 text-sm">
                         <li><a href="#about" class="hover:text-[#FFD1DC] transition-colors">Як ми готуємо</a></li>
                         <li><a href="#reviews" class="hover:text-[#FFD1DC] transition-colors">Відгуки клієнтів</a></li>
+                        <li><a href="#feedback" class="hover:text-[#FFD1DC] transition-colors">Зворотний зв'язок</a></li>
                         <li><a href="#contacts" class="hover:text-[#FFD1DC] transition-colors">Контакти та карта</a></li>
                     </ul>
                 </div>
@@ -648,6 +762,29 @@
             </div>
         </div>
     </footer>
+
+    <!-- ==================== ДОСТУПНЕ МОДАЛЬНЕ ВІКНО (ЛР №9) ==================== -->
+    <div id="successModal" role="dialog" aria-modal="true"
+        aria-labelledby="modalTitle" aria-describedby="modalDesc"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+        <div id="successModalCard" class="w-full max-w-md rounded-2xl bg-white p-6 sm:p-8 text-center shadow-xl">
+            <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#E2F0CB] text-xl font-bold text-[#3E2723]">
+                ✓
+            </div>
+            <h3 id="modalTitle" class="font-serif text-2xl font-bold text-[#3E2723]">
+                Дякуємо! Ваше повідомлення успішно надіслано.
+            </h3>
+            <p id="modalDesc" class="mt-2 text-sm text-[#3E2723]/80">
+                Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання заявки до студії «Zephyr».
+            </p>
+            <button type="button" id="closeModalBtn"
+                class="mt-6 w-full sm:w-auto min-h-[44px] rounded-lg bg-[#3E2723] px-6 py-2.5 text-sm font-semibold
+                       text-white transition-colors hover:bg-[#5D4037] focus-visible:outline-none
+                       focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3E2723]">
+                Закрити
+            </button>
+        </div>
+    </div>
 
     <script>
         const bouquetsPreview = {
@@ -742,5 +879,6 @@
             newsletterForm.reset();
         });
     </script>
+    <script src="assets/js/validation.js" defer></script>
 </body>
 </html>
