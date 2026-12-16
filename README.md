@@ -1,4 +1,4 @@
 # Zephyr Bouquets
-Вебсайт майстерні зефірних букетів (Лабораторна робота №8).
+Вебсайт майстерні зефірних букетів.
 https://github.com/YuriiTkhir/zephyr_boquets.git
 https://tiny-raindrop-80bded.netlify.app/
