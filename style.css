@@ -1,21 +1,249 @@
-/* Підключення шрифтів з Google Fonts (дизайн-система з ЛР №4–6) */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+/* =========================================================
+   ZEPHYR BOUQUETS — СВІТЛА (КРЕМОВА) ТА ТЕМНА (КАКАО) ТЕМИ
+   Орієнтир архітектури: GitHub Light / GitHub Dark Dimmed
+   ========================================================= */
 
-/* Нативні CSS-змінні в :root для поєднання з Tailwind CSS (принцип DRY) */
 :root {
-    --color-bg: #FAFAFA;
-    --color-primary: #3E2723;
-    --color-accent: #FFD1DC;
-    --color-accent-hover: #ffb6c1;
-    --color-eco: #E2F0CB;
-    --media-radius: 1rem;
-    --media-max-width: 56rem;
-    --media-shadow: 0 10px 25px -5px rgba(62, 39, 35, 0.14);
+  /* Світла тема: теплий молочно-кремовий та пудровий зефір */
+  --bg-canvas: #fcf9f6;
+  --bg-subtle: #f4ede7;
+  --bg-card: #ffffff;
+  --bg-header: rgba(252, 249, 246, 0.92);
+  --border-default: #e6d9d0;
+  --border-hover: #c5969d;
+  --text-primary: #332522;
+  --text-secondary: #705d58;
+  --accent-primary: #b56572;
+  --accent-hover: #9c4f5c;
+  --accent-soft: rgba(181, 101, 114, 0.12);
+  --card-shadow: 0 4px 16px rgba(51, 37, 34, 0.05);
+  --card-shadow-hover: 0 10px 26px rgba(51, 37, 34, 0.10);
+  --hero-gradient: linear-gradient(
+    90deg,
+    rgba(252, 249, 246, 0.95) 0%,
+    rgba(252, 249, 246, 0.84) 44%,
+    rgba(252, 249, 246, 0.15) 68%,
+    rgba(252, 249, 246, 0.0) 100%
+  );
 }
 
-/* Адаптивний контейнер для медіаінтеграцій без дублювання стилів */
-.media-frame-wrapper {
-    max-width: var(--media-max-width);
-    border-radius: var(--media-radius);
-    box-shadow: var(--media-shadow);
+[data-theme="dark"] {
+  /* Темна тема: затишний гіркий шоколад і какао у стилі GitHub Dark */
+  --bg-canvas: #1c1615;
+  --bg-subtle: #231c1a;
+  --bg-card: #2a211f;
+  --bg-header: rgba(28, 22, 21, 0.92);
+  --border-default: #3e312f;
+  --border-hover: #7d585d;
+  --text-primary: #f2e8e4;
+  --text-secondary: #b6a49e;
+  --accent-primary: #cb7d89;
+  --accent-hover: #da919c;
+  --accent-soft: rgba(203, 125, 137, 0.15);
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --hero-gradient: linear-gradient(
+    90deg,
+    rgba(28, 22, 21, 0.95) 0%,
+    rgba(28, 22, 21, 0.84) 44%,
+    rgba(28, 22, 21, 0.20) 68%,
+    rgba(28, 22, 21, 0.0) 100%
+  );
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-serif-luxury {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Поверхні та тексти через CSS-змінні */
+.site-header {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-default);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.section-canvas {
+  background-color: var(--bg-canvas);
+  transition: background-color 0.3s ease;
+}
+
+.section-subtle {
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.text-main {
+  color: var(--text-primary);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.text-accent {
+  color: var(--accent-primary);
+}
+
+/* Градієнт поверх відео-банера (затемнює лише ліву частину під текстом) */
+.hero-overlay {
+  background: var(--hero-gradient);
+  transition: background 0.3s ease;
+}
+
+/* =========================================================
+   СПОКІЙНА ДИНАМІКА: КНОПКИ, КАРТКИ ТА СЕКЦІЇ (GITHUB STYLE)
+   ========================================================= */
+
+/* Основна кнопка */
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border: 1px solid transparent;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(181, 101, 114, 0.28);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Другорядна кнопка з рамкою */
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+/* Картки букетів, галереї та відгуків */
+.zephyr-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.zephyr-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Навігаційні посилання */
+.nav-item {
+  color: var(--text-secondary);
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: var(--accent-primary);
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-primary);
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Бейджі */
+.soft-badge {
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-default);
+}
+
+/* =========================================================
+   SWIPER.JS (АДАПТАЦІЯ ПІД ОБИДВІ ТЕМИ)
+   ========================================================= */
+.swiper {
+  width: 100%;
+  padding-bottom: 48px !important;
+}
+
+.swiper-slide {
+  height: auto !important;
+  display: flex;
+}
+
+.swiper-pagination-bullet {
+  width: 9px;
+  height: 9px;
+  background-color: var(--border-hover);
+  opacity: 0.6;
+  transition: all 0.25s ease;
+}
+
+.swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: 999px;
+  background-color: var(--accent-primary);
+  opacity: 1;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 999px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-default);
+  color: var(--accent-primary) !important;
+  box-shadow: var(--card-shadow);
+  transition: all 0.25s ease;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 16px !important;
+  font-weight: 700;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff !important;
+}
+
+.typed-cursor {
+  color: var(--accent-primary);
 }

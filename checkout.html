@@ -1,283 +1,972 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-theme="light" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Оформлення замовлення на крафтовий зефірний букет Zephyr у Львові.">
-    <title>Оформлення замовлення — Zephyr</title>
-    <link rel="stylesheet" href="style/style.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Оформлення замовлення авторського зефірного букета у майстерні Zephyr Bouquets у Львові." />
+  <title>Оформлення замовлення — Zephyr Bouquets</title>
+
+  <!-- Google Fonts (єдиний стиль із index.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS.js CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+
+  <!-- Спільні стилі темної та світлої теми -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Миттєве застосування збереженої теми -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('zephyr-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <style>
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 0.85rem;
+      padding: 0.15rem 0.35rem;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    html[data-theme="dark"] .logo-pill {
+      background-color: rgba(255, 249, 245, 0.94);
+      padding: 0.2rem 0.6rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .mobile-drawer {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-default);
+    }
+
+    .zephyr-input {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+    }
+
+    .zephyr-input:focus,
+    .zephyr-input:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 1px;
+    }
+
+    .zephyr-input::placeholder {
+      opacity: 0.65;
+    }
+
+    /* Картки вибору букета та доставки */
+    .option-card {
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border-default);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .option-card.is-selected {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 1px var(--accent-primary);
+    }
+
+    html[data-theme="dark"] .option-card.is-selected {
+      background-color: rgba(224, 154, 168, 0.08);
+    }
+
+    html[data-theme="light"] .option-card.is-selected {
+      background-color: rgba(212, 114, 134, 0.07);
+    }
+
+    .radio-dot {
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 9999px;
+      border: 2px solid var(--border-default);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .option-card.is-selected .radio-dot {
+      border-color: var(--accent-primary);
+      background-color: var(--accent-primary);
+      box-shadow: inset 0 0 0 3px var(--bg-subtle);
+    }
+
+    /* Пігулки смаків зефіру */
+    .flavor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.8rem;
+      border: 1.5px solid var(--border-default);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .flavor-pill:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .flavor-pill.is-selected {
+      border-color: var(--accent-primary);
+      background-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .flavor-pill .check-mark {
+      width: 1rem;
+      height: 1rem;
+      border-radius: 0.25rem;
+      border: 1.5px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.75;
+    }
+
+    .flavor-pill.is-selected .check-mark {
+      opacity: 1;
+      background-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    .qty-btn {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+  </style>
 </head>
-<body class="bg-[#FAFAFA] text-[#3E2723] font-sans min-h-screen flex flex-col justify-between antialiased">
-    <div class="page flex flex-col min-h-screen">
-        
-        <!-- HEADER -->
-        <header class="sticky top-0 z-50 bg-[#FAFAFA]/95 backdrop-blur-sm text-[#3E2723] shadow-sm border-b border-stone-200/60">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-20">
-                    <div class="flex-shrink-0">
-                        <a href="index.html" class="flex items-center gap-2 group transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#3E2723] rounded-lg px-1">
-                            <svg class="w-8 h-8 text-[#3E2723] group-hover:text-[#ffb6c1] transition-colors" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
-                            </svg>
-                            <span class="font-serif text-2xl font-bold tracking-wide">Zephyr</span>
-                        </a>
-                    </div>
+<body>
 
-                    <nav aria-label="Хлібні крихти" class="hidden md:flex items-center space-x-2 text-sm text-gray-500">
-                        <a href="index.html#catalog" class="hover:text-[#3E2723] transition-colors">Каталог букетів</a>
-                        <span>/</span>
-                        <span class="text-[#3E2723] font-semibold">Оформлення замовлення</span>
-                    </nav>
+  <!-- =========================================================
+       1. ШАПКА САЙТУ (ПОВНА ЄДНІСТЬ З index.html + logo.svg)
+       ========================================================= -->
+  <header class="site-header fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <a href="index.html#home" aria-label="Zephyr Bouquets — на головну" class="flex items-center shrink-0 group">
+        <span class="logo-pill">
+          <img
+            src="assets\img\logo.png"
+            alt="Логотип Zephyr Bouquets"
+            class="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        </span>
+      </a>
 
-                    <div>
-                        <a href="index.html" class="text-sm font-medium text-[#3E2723] hover:text-[#8D5B4C] transition-colors">
-                            ← Повернутися на головну
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </header>
+      <nav aria-label="Головна навігація" class="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html#benefits" class="nav-item">Переваги</a>
+        <a href="index.html#catalog" class="nav-item">Каталог букетів</a>
+        <a href="index.html#about" class="nav-item">Про зефір</a>
+        <a href="index.html#gallery" class="nav-item">Галерея робіт</a>
+        <a href="index.html#reviews" class="nav-item">Відгуки</a>
+        <a href="index.html#contacts" class="nav-item">Контакти</a>
+      </nav>
 
-        <!-- MAIN CONTENT -->
-        <main id="main" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
-                
-                <!-- ЛІВА КОЛОНКА: Форма замовлення -->
-                <section class="lg:col-span-8 space-y-8">
-                    <div>
-                        <h1 class="text-3xl sm:text-4xl font-extrabold font-serif leading-tight">
-                            Трохи радості, майже на підході...
-                        </h1>
-                        <p class="text-gray-600 mt-2">
-                            Лише кілька деталей, і ми подбаємо про найсолодшу доставку вашого зефірного букета по Львову.
-                        </p>
-                    </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Перемкнути тему"
+          class="btn-secondary px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer"
+        >
+          <span id="theme-icon" class="text-base leading-none" aria-hidden="true">🌙</span>
+          <span id="theme-label" class="hidden xl:inline">Темна тема</span>
+        </button>
 
-                    <form id="checkout-form" action="order-confirmation.html" method="get" class="space-y-8">
-                        <input type="hidden" id="selected-bouquet-input" name="bouquet" value="nizhnist">
-                        
-                        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-stone-100 space-y-4">
-                            <h2 class="text-xl font-bold font-serif border-b border-stone-100 pb-3">
-                                Контактні дані
-                            </h2>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                                <div class="sm:col-span-2">
-                                    <label for="name" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Ім'я та прізвище</label>
-                                    <input type="text" id="name" name="name" required placeholder="Олена Ковальчук" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
-                                </div>
-                                <div>
-                                    <label for="phone" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Телефон</label>
-                                    <input type="tel" id="phone" name="phone" required placeholder="+380 67 123 4567" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
-                                </div>
-                                <div>
-                                    <label for="email" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Email</label>
-                                    <input type="email" id="email" name="email" required placeholder="olena@example.com" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
-                                </div>
-                            </div>
-                        </div>
+        <a
+          href="index.html#catalog"
+          class="hidden sm:inline-flex btn-secondary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap items-center gap-1.5"
+        >
+          <span>←</span>
+          До каталогу
+        </a>
 
-                        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-stone-100 space-y-4">
-                            <h2 class="text-xl font-bold font-serif border-b border-stone-100 pb-3">
-                                Адреса доставки (м. Львів)
-                            </h2>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                                <div class="sm:col-span-2">
-                                    <label for="street" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Вулиця та номер будинку</label>
-                                    <input type="text" id="street" name="street" required placeholder="вул. Городоцька, 25" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
-                                </div>
-                                <div>
-                                    <label for="apartment" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Квартира / Офіс</label>
-                                    <input type="text" id="apartment" name="apartment" placeholder="кв. 14" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
-                                </div>
-                                <div>
-                                    <label for="city" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Місто</label>
-                                    <input type="text" id="city" name="city" required value="Львів" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
-                                </div>
-                                <div>
-                                    <label for="postal-code" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Поштовий індекс</label>
-                                    <input type="text" id="postal-code" name="postal-code" required placeholder="79000" class="w-full px-4 py-2.5 bg-[#FAFAFA] border border-stone-300 rounded-lg text-sm text-[#3E2723] focus:outline-none focus:border-[#3E2723] focus:ring-1 focus:ring-[#3E2723] transition-all">
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </section>
-
-                <!-- ПРАВА КОЛОНКА: Картка замовлення з фото букета -->
-                <aside class="lg:col-span-4 sticky top-28">
-                    <div class="bg-white p-6 rounded-2xl shadow-md border border-stone-100 space-y-6">
-                        <h2 class="text-xl font-bold font-serif border-b border-stone-100 pb-3">
-                            Ваше замовлення
-                        </h2>
-
-                        <article class="flex items-center gap-4">
-                            <img 
-                                id="summary-img" 
-                                src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80" 
-                                alt="Букет Ніжність" 
-                                class="w-24 h-24 object-cover rounded-xl border border-stone-200 flex-shrink-0"
-                            />
-                            <div>
-                                <h3 id="summary-title" class="font-bold font-serif text-lg">Букет «Ніжність»</h3>
-                                <p id="summary-desc" class="text-xs text-gray-500 mt-0.5">Яблуко-смородина • 15 квітів</p>
-                                <p id="summary-unit-price" class="text-sm font-extrabold mt-1">1 250 грн</p>
-                            </div>
-                        </article>
-
-                        <div class="border-t border-stone-100 pt-4 space-y-2 text-sm">
-                            <div class="flex justify-between text-gray-600">
-                                <span>Вартість букета</span>
-                                <span id="summary-subtotal">1 250 грн</span>
-                            </div>
-                            <div class="flex justify-between text-gray-600">
-                                <span>Доставка кур'єром (Львів)</span>
-                                <span>150 грн</span>
-                            </div>
-                            <div class="flex justify-between text-gray-600">
-                                <span>Термокупол та листівка</span>
-                                <span>50 грн</span>
-                            </div>
-                            <div class="border-t border-stone-100 pt-3 flex justify-between font-extrabold text-lg text-[#3E2723]">
-                                <span>Разом</span>
-                                <span id="summary-total">1 450 грн</span>
-                            </div>
-                        </div>
-
-                        <button type="submit" form="checkout-form" class="block w-full text-center py-3.5 bg-[#FFD1DC] text-[#3E2723] font-semibold text-base rounded-lg hover:bg-[#ffb6c1] transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-[#3E2723] focus:ring-offset-2">
-                            Підтвердити замовлення
-                        </button>
-                    </div>
-                </aside>
-
-            </div>
-        </main>
-
-        <!-- FOOTER -->
-        <footer id="contacts" class="bg-[#3E2723] text-stone-200 font-sans pt-12 pb-8 border-t border-stone-800 mt-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
-                    <div class="space-y-4">
-                        <a href="index.html" class="inline-flex items-center gap-2 text-white group">
-                            <svg class="w-8 h-8 text-[#FFD1DC]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
-                            </svg>
-                            <span class="font-serif text-2xl font-bold tracking-wide">Zephyr</span>
-                        </a>
-                        <p class="text-sm text-stone-200 leading-relaxed pr-4">
-                            Створюємо солодкі емоції з натуральних інгредієнтів. Кожен букет — це витвір мистецтва, створений вручну у Львові.
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3 class="text-white font-bold font-serif text-lg mb-4">Каталог</h3>
-                        <ul class="space-y-2.5 text-sm">
-                            <li><a href="index.html#catalog" class="hover:text-[#FFD1DC] transition-colors">Готові букети</a></li>
-                            <li><a href="index.html#custom-bouquet" class="hover:text-[#FFD1DC] transition-colors">Індивідуальні замовлення</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-white font-bold font-serif text-lg mb-4">Інформація</h3>
-                        <ul class="space-y-2.5 text-sm">
-                            <li><a href="index.html#about" class="hover:text-[#FFD1DC] transition-colors">Як ми готуємо</a></li>
-                            <li><a href="index.html#contacts" class="hover:text-[#FFD1DC] transition-colors">Контакти та карта</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-white font-bold font-serif text-lg mb-4">Контакти студії</h3>
-                        <p class="text-sm text-stone-200">м. Львів, пл. Ринок, 14</p>
-                        <p class="text-sm text-stone-200 mt-1">Пн–Нд: 09:00 – 20:00</p>
-                        <p class="text-sm text-[#FFD1DC] mt-1">+38 (067) 123-45-67</p>
-                    </div>
-                </div>
-
-                <div class="border-t border-stone-700 my-6"></div>
-                <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-stone-300">
-                    <p>© 2026 Zephyr. Всі права захищено.</p>
-                </div>
-            </div>
-        </footer>
-
+        <button
+          id="mobile-menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Відкрити меню навігації"
+          class="lg:hidden btn-secondary p-2.5 rounded-xl cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <script>
-        const bouquetsData = {
-            nizhnist: {
-                title: 'Букет «Ніжність»',
-                desc: 'Яблуко-смородина • 15 квітів',
-                price: 1250,
-                img: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80'
-            },
-            lavanda: {
-                title: 'Лавандова мрія',
-                desc: 'Чорниця-лаванда • 19 квітів',
-                price: 1400,
-                img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80'
-            },
-            oazys: {
-                title: 'Рожевий оазис',
-                desc: 'Полуниця-банан • 13 квітів',
-                price: 1100,
-                img: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=800&q=80'
-            },
-            polunytsya: {
-                title: 'Полуничне сяйво',
-                desc: 'Лісова полуниця • 25 квітів',
-                price: 1650,
-                img: 'https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=80'
-            },
-            malyna: {
-                title: 'Малиновий бриз',
-                desc: 'Стигла малина • 17 квітів',
-                price: 1350,
-                img: 'https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80'
-            },
-            vanil: {
-                title: 'Ванільна елегія',
-                desc: 'Бурбонська ваніль • 21 квітка',
-                price: 1500,
-                img: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80'
-            },
-            custom: {
-                title: 'Індивідуальний букет',
-                desc: 'Авторська композиція під замовлення',
-                price: 1500,
-                img: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80'
-            }
-        };
+    <!-- Мобільне меню -->
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden lg:hidden mobile-drawer px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="index.html#benefits" class="mobile-nav-link nav-item block px-3 py-2 rounded-lg text-sm font-medium">Переваги</a>
+      <a href="index.html#catalog" class="mobile-nav-link nav-item block px-3 py-2 rounded-lg text-sm font-medium">Каталог букетів</a>
+      <a href="index.html#about" class="mobile-nav-link nav-item block px-3 py-2 rounded-lg text-sm font-medium">Про зефір</a>
+      <a href="index.html#gallery" class="mobile-nav-link nav-item block px-3 py-2 rounded-lg text-sm font-medium">Галерея робіт</a>
+      <a href="index.html#reviews" class="mobile-nav-link nav-item block px-3 py-2 rounded-lg text-sm font-medium">Відгуки</a>
+      <a href="index.html#contacts" class="mobile-nav-link nav-item block px-3 py-2 rounded-lg text-sm font-medium">Контакти</a>
+      <div class="pt-2 sm:hidden">
+        <a href="index.html#catalog" class="btn-secondary w-full inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold">
+          ← До каталогу
+        </a>
+      </div>
+    </nav>
+  </header>
 
-        const params = new URLSearchParams(window.location.search);
-        const key = params.get('bouquet');
-        if (key && bouquetsData[key]) {
-            const item = bouquetsData[key];
-            const delivery = 150;
-            const packaging = 50;
-            const total = item.price + delivery + packaging;
+  <main class="pt-20">
 
-            const summaryImg = document.getElementById('summary-img');
-            summaryImg.src = item.img;
-            summaryImg.alt = item.title;
+    <!-- =========================================================
+         2. ЗАГОЛОВОК СТОРІНКИ
+         ========================================================= -->
+    <section class="section-subtle border-b py-10 sm:py-12" style="border-color: var(--border-default);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Навігаційний ланцюжок" class="text-xs text-muted mb-4 flex items-center gap-2">
+          <a href="index.html#home" class="nav-item">Головна</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#catalog" class="nav-item">Каталог</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-main font-medium">Оформлення замовлення</span>
+        </nav>
 
-            document.getElementById('selected-bouquet-input').value = key;
-            document.getElementById('summary-title').textContent = item.title;
-            document.getElementById('summary-desc').textContent = item.desc;
-            document.getElementById('summary-unit-price').textContent = `${item.price.toLocaleString('uk-UA')} грн`;
-            document.getElementById('summary-subtotal').textContent = `${item.price.toLocaleString('uk-UA')} грн`;
-            document.getElementById('summary-total').textContent = `${total.toLocaleString('uk-UA')} грн`;
+        <div class="max-w-2xl" data-aos="fade-up">
+          <span class="soft-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.18em]">
+            Майстерня Zephyr Bouquets
+          </span>
+          <h1 class="font-serif-luxury text-3xl sm:text-4xl lg:text-5xl font-bold text-main mt-3 leading-tight">
+            Оформлення замовлення зефірного букета
+          </h1>
+          <p class="text-muted text-sm sm:text-base mt-3 leading-relaxed">
+            Оберіть букет, смаки натурального ягідного чи фруктового зефіру та зручний спосіб доставки. Ми приготуємо композицію вручну та надішлемо фото перед відправкою.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ОСНОВНИЙ БЛОК ОФОРМЛЕННЯ + ПІДСУМОК
+         ========================================================= -->
+    <section class="section-canvas py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <form id="checkout-form" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+          <!-- Ліва колонка: 4 кроки оформлення -->
+          <div class="lg:col-span-8 space-y-6">
+
+            <!-- Крок 1: Вибір букета -->
+            <div class="zephyr-card rounded-3xl p-5 sm:p-8" data-aos="fade-up">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                  <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-main">
+                    1. Оберіть зефірний букет
+                  </h2>
+                  <p class="text-xs sm:text-sm text-muted mt-1">Натисніть на композицію, яку бажаєте замовити</p>
+                </div>
+
+                <!-- Кількість -->
+                <div class="flex items-center gap-2.5 self-start sm:self-center">
+                  <span class="text-xs font-semibold text-muted mr-1">Кількість:</span>
+                  <button type="button" id="qty-minus" aria-label="Зменшити кількість" class="qty-btn cursor-pointer">−</button>
+                  <input
+                    id="qty-input"
+                    name="quantity"
+                    type="number"
+                    min="1"
+                    max="20"
+                    value="1"
+                    readonly
+                    aria-label="Кількість букетів"
+                    class="w-12 h-9 text-center text-sm font-bold rounded-lg zephyr-input"
+                  />
+                  <button type="button" id="qty-plus" aria-label="Збільшити кількість" class="qty-btn cursor-pointer">+</button>
+                </div>
+              </div>
+
+              <div id="bouquet-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 1 -->
+                <label class="option-card bouquet-option is-selected rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="bouquet" value="Ніжний Зефір" checked class="sr-only" />
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <img src="assets/img/bouquet-1.jpeg" alt="Ніжний Зефір" class="w-16 h-16 rounded-xl object-cover shrink-0 border" style="border-color: var(--border-default);" />
+                  <div class="min-w-0">
+                    <span class="block font-semibold text-sm text-main truncate">Ніжний Зефір</span>
+                    <span class="block text-xs text-muted mt-0.5">Малина та ваніль • 24 см</span>
+                    <span class="block text-sm font-bold text-accent mt-1">1 350 ₴</span>
+                  </div>
+                </label>
+
+                <!-- 2 -->
+                <label class="option-card bouquet-option rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="bouquet" value="Ягідний Оксамит" class="sr-only" />
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <img src="assets/img/bouquet-2.jpeg" alt="Ягідний Оксамит" class="w-16 h-16 rounded-xl object-cover shrink-0 border" style="border-color: var(--border-default);" />
+                  <div class="min-w-0">
+                    <span class="block font-semibold text-sm text-main truncate">Ягідний Оксамит</span>
+                    <span class="block text-xs text-muted mt-0.5">Полуниця та ягоди • 28 см</span>
+                    <span class="block text-sm font-bold text-accent mt-1">1 590 ₴</span>
+                  </div>
+                </label>
+
+                <!-- 3 -->
+                <label class="option-card bouquet-option rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="bouquet" value="Зефірні Тюльпани" class="sr-only" />
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <img src="assets/img/bouquet-3.jpeg" alt="Зефірні Тюльпани" class="w-16 h-16 rounded-xl object-cover shrink-0 border" style="border-color: var(--border-default);" />
+                  <div class="min-w-0">
+                    <span class="block font-semibold text-sm text-main truncate">Зефірні Тюльпани</span>
+                    <span class="block text-xs text-muted mt-0.5">Персик та яблуко • 23 шт</span>
+                    <span class="block text-sm font-bold text-accent mt-1">1 290 ₴</span>
+                  </div>
+                </label>
+
+                <!-- 4 -->
+                <label class="option-card bouquet-option rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="bouquet" value="Піоновий Сон" class="sr-only" />
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <img src="assets/img/bouquet-4.jpeg" alt="Піоновий Сон" class="w-16 h-16 rounded-xl object-cover shrink-0 border" style="border-color: var(--border-default);" />
+                  <div class="min-w-0">
+                    <span class="block font-semibold text-sm text-main truncate">Піоновий Сон</span>
+                    <span class="block text-xs text-muted mt-0.5">Журавлина та ваніль • 19 шт</span>
+                    <span class="block text-sm font-bold text-accent mt-1">1 750 ₴</span>
+                  </div>
+                </label>
+
+                <!-- 5 -->
+                <label class="option-card bouquet-option rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="bouquet" value="Ягідна Поляна" class="sr-only" />
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <img src="assets/img/bouquet-5.jpeg" alt="Ягідна Поляна" class="w-16 h-16 rounded-xl object-cover shrink-0 border" style="border-color: var(--border-default);" />
+                  <div class="min-w-0">
+                    <span class="block font-semibold text-sm text-main truncate">Ягідна Поляна</span>
+                    <span class="block text-xs text-muted mt-0.5">Смородина та вишня • 25 см</span>
+                    <span class="block text-sm font-bold text-accent mt-1">1 480 ₴</span>
+                  </div>
+                </label>
+
+                <!-- 6 -->
+                <label class="option-card bouquet-option rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="bouquet" value="Ванільна Хмаринка" class="sr-only" />
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <img src="assets/img/bouquet-6.jpeg" alt="Ванільна Хмаринка" class="w-16 h-16 rounded-xl object-cover shrink-0 border" style="border-color: var(--border-default);" />
+                  <div class="min-w-0">
+                    <span class="block font-semibold text-sm text-main truncate">Ванільна Хмаринка</span>
+                    <span class="block text-xs text-muted mt-0.5">Яблуко та ваніль • 22 см</span>
+                    <span class="block text-sm font-bold text-accent mt-1">1 190 ₴</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Крок 2: Смаки зефіру -->
+            <div class="zephyr-card rounded-3xl p-5 sm:p-8" data-aos="fade-up">
+              <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-main">
+                2. Побажання щодо смаків зефіру
+              </h2>
+              <p class="text-xs sm:text-sm text-muted mt-1 mb-5">
+                Оберіть один або кілька улюблених смаків на основі натурального пюре:
+              </p>
+
+              <div class="flex flex-wrap gap-2.5 sm:gap-3">
+                <label class="flavor-pill is-selected text-xs sm:text-sm font-medium">
+                  <input type="checkbox" name="flavors" value="Малина" checked class="sr-only" />
+                  <span class="check-mark" aria-hidden="true">✓</span>
+                  <span>Малина</span>
+                </label>
+
+                <label class="flavor-pill text-xs sm:text-sm font-medium">
+                  <input type="checkbox" name="flavors" value="Чорна смородина" class="sr-only" />
+                  <span class="check-mark" aria-hidden="true"></span>
+                  <span>Чорна смородина</span>
+                </label>
+
+                <label class="flavor-pill is-selected text-xs sm:text-sm font-medium">
+                  <input type="checkbox" name="flavors" value="Яблуко та ваніль" checked class="sr-only" />
+                  <span class="check-mark" aria-hidden="true">✓</span>
+                  <span>Яблуко та ваніль</span>
+                </label>
+
+                <label class="flavor-pill text-xs sm:text-sm font-medium">
+                  <input type="checkbox" name="flavors" value="Полуниця" class="sr-only" />
+                  <span class="check-mark" aria-hidden="true"></span>
+                  <span>Полуниця</span>
+                </label>
+
+                <label class="flavor-pill text-xs sm:text-sm font-medium">
+                  <input type="checkbox" name="flavors" value="Персик" class="sr-only" />
+                  <span class="check-mark" aria-hidden="true"></span>
+                  <span>Персик</span>
+                </label>
+
+                <label class="flavor-pill text-xs sm:text-sm font-medium">
+                  <input type="checkbox" name="flavors" value="Вишня" class="sr-only" />
+                  <span class="check-mark" aria-hidden="true"></span>
+                  <span>Вишня</span>
+                </label>
+
+                <label class="flavor-pill text-xs sm:text-sm font-medium">
+                  <input type="checkbox" name="flavors" value="Журавлина" class="sr-only" />
+                  <span class="check-mark" aria-hidden="true"></span>
+                  <span>Журавлина</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Крок 3: Доставка та дата -->
+            <div class="zephyr-card rounded-3xl p-5 sm:p-8" data-aos="fade-up">
+              <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-main">
+                3. Спосіб отримання та доставка
+              </h2>
+              <p class="text-xs sm:text-sm text-muted mt-1 mb-5">
+                Оберіть зручний варіант отримання букета та бажану дату
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5">
+                <label class="option-card delivery-option is-selected rounded-2xl p-4 flex flex-col gap-1.5 cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-sm text-main">Самовивіз</span>
+                    <input type="radio" name="delivery" value="pickup" data-cost="0" checked class="sr-only" />
+                    <span class="radio-dot" aria-hidden="true"></span>
+                  </div>
+                  <span class="text-xs text-muted leading-snug">м. Львів, пл. Ринок, 14 (09:00–20:00)</span>
+                  <span class="text-xs font-bold text-accent mt-1">0 ₴</span>
+                </label>
+
+                <label class="option-card delivery-option rounded-2xl p-4 flex flex-col gap-1.5 cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-sm text-main">Кур’єр по Львову</span>
+                    <input type="radio" name="delivery" value="courier" data-cost="120" class="sr-only" />
+                    <span class="radio-dot" aria-hidden="true"></span>
+                  </div>
+                  <span class="text-xs text-muted leading-snug">У захисному куполі на точний час</span>
+                  <span class="text-xs font-bold text-accent mt-1">120 ₴</span>
+                </label>
+
+                <label class="option-card delivery-option rounded-2xl p-4 flex flex-col gap-1.5 cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-sm text-main">Нова Пошта</span>
+                    <input type="radio" name="delivery" value="novaposhta" data-cost="0" class="sr-only" />
+                    <span class="radio-dot" aria-hidden="true"></span>
+                  </div>
+                  <span class="text-xs text-muted leading-snug">По Україні у термоупаковці</span>
+                  <span class="text-xs font-bold text-accent mt-1">За тарифами НП</span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div id="address-wrapper" class="hidden sm:col-span-2">
+                  <label id="address-label" for="delivery-address" class="block text-xs font-semibold text-main mb-1.5">
+                    Адреса доставки у Львові *
+                  </label>
+                  <input
+                    type="text"
+                    id="delivery-address"
+                    name="address"
+                    placeholder="Вулиця, будинок, квартира або номер відділення"
+                    class="zephyr-input w-full px-4 py-3 rounded-xl text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label for="delivery-date" class="block text-xs font-semibold text-main mb-1.5">Бажана дата *</label>
+                  <input type="date" id="delivery-date" name="date" required class="zephyr-input w-full px-4 py-3 rounded-xl text-sm" />
+                </div>
+
+                <div>
+                  <label for="delivery-time" class="block text-xs font-semibold text-main mb-1.5">Зручний інтервал</label>
+                  <select id="delivery-time" name="time" class="zephyr-input w-full px-4 py-3 rounded-xl text-sm">
+                    <option value="09:00 – 12:00">09:00 – 12:00</option>
+                    <option value="12:00 – 15:00" selected>12:00 – 15:00</option>
+                    <option value="15:00 – 18:00">15:00 – 18:00</option>
+                    <option value="18:00 – 20:00">18:00 – 20:00</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Крок 4: Контактні дані -->
+            <div class="zephyr-card rounded-3xl p-5 sm:p-8" data-aos="fade-up">
+              <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-main">
+                4. Контактні дані та побажання
+              </h2>
+              <p class="text-xs sm:text-sm text-muted mt-1 mb-5">
+                Куди надіслати фото готового букета перед відправкою
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="customer-name" class="block text-xs font-semibold text-main mb-1.5">Ваше ім’я та прізвище *</label>
+                  <input
+                    type="text"
+                    id="customer-name"
+                    name="customerName"
+                    required
+                    autocomplete="name"
+                    placeholder="Наприклад, Олена Ковальчук"
+                    class="zephyr-input w-full px-4 py-3 rounded-xl text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label for="customer-phone" class="block text-xs font-semibold text-main mb-1.5">Номер телефону *</label>
+                  <input
+                    type="tel"
+                    id="customer-phone"
+                    name="customerPhone"
+                    required
+                    autocomplete="tel"
+                    placeholder="+380671234567"
+                    class="zephyr-input w-full px-4 py-3 rounded-xl text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label for="customer-email" class="block text-xs font-semibold text-main mb-1.5">Електронна пошта</label>
+                  <input
+                    type="email"
+                    id="customer-email"
+                    name="customerEmail"
+                    autocomplete="email"
+                    placeholder="user@gmail.com"
+                    class="zephyr-input w-full px-4 py-3 rounded-xl text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label for="messenger" class="block text-xs font-semibold text-main mb-1.5">Месенджер для фото букета</label>
+                  <select id="messenger" name="messenger" class="zephyr-input w-full px-4 py-3 rounded-xl text-sm">
+                    <option value="Telegram">Telegram</option>
+                    <option value="Viber">Viber</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Телефонний дзвінок">Телефонний дзвінок</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="card-text" class="block text-xs font-semibold text-main mb-1.5">Текст для безкоштовної листівки</label>
+                  <input
+                    type="text"
+                    id="card-text"
+                    name="cardText"
+                    placeholder="Наприклад: «З Днем народження! Нехай життя буде солодким»"
+                    class="zephyr-input w-full px-4 py-3 rounded-xl text-sm"
+                  />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="order-comment" class="block text-xs font-semibold text-main mb-1.5">Коментар до замовлення</label>
+                  <textarea
+                    id="order-comment"
+                    name="comment"
+                    rows="3"
+                    placeholder="Побажання щодо кольору пакування, стрічки або деталей вручення..."
+                    class="zephyr-input w-full px-4 py-3 rounded-xl text-sm"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Права колонка: Підсумок замовлення -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-28" data-aos="fade-up" data-aos-delay="80">
+            <div class="zephyr-card rounded-3xl p-6 sm:p-7">
+              <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-main mb-5">
+                Підсумок замовлення
+              </h2>
+
+              <div
+                class="flex items-center gap-3.5 pb-5 border-b"
+                style="border-color: var(--border-default);"
+              >
+                <img
+                  id="summary-img"
+                  src="assets/img/bouquet-1.jpeg"
+                  alt="Ніжний Зефір"
+                  class="w-16 h-16 rounded-xl object-cover shrink-0 border"
+                  style="border-color: var(--border-default);"
+                />
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Обраний букет</span>
+                  <h3 id="summary-title" class="font-serif-luxury text-2xl font-bold text-main leading-tight truncate">Ніжний Зефір</h3>
+                  <p id="summary-unit" class="text-xs text-muted mt-0.5">1 350 ₴ × 1 шт</p>
+                </div>
+              </div>
+
+              <!-- Обрані смаки -->
+              <div class="py-4 border-b" style="border-color: var(--border-default);">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted mb-1.5">Смаки зефіру</p>
+                <p id="summary-flavors" class="text-xs sm:text-sm text-main font-medium leading-relaxed">
+                  Малина, Яблуко та ваніль
+                </p>
+              </div>
+
+              <!-- Деталізація вартості -->
+              <dl class="py-4 space-y-2.5 text-sm border-b" style="border-color: var(--border-default);">
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-muted">Вартість букета:</dt>
+                  <dd id="summary-subtotal" class="font-semibold text-main">1 350 ₴</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-muted">Доставка:</dt>
+                  <dd id="summary-delivery" class="font-semibold text-main">0 ₴</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-muted">Листівка та пакування:</dt>
+                  <dd class="font-semibold text-accent">Безкоштовно</dd>
+                </div>
+              </dl>
+
+              <!-- Загальна сума -->
+              <div class="flex items-baseline justify-between gap-2 py-5">
+                <span class="text-sm font-bold text-main">Разом до сплати:</span>
+                <span id="summary-total" class="font-serif-luxury text-3xl font-bold text-accent">1 350 ₴</span>
+              </div>
+
+              <p id="checkout-error" role="alert" class="hidden mb-4 p-3 rounded-xl text-xs font-medium text-red-700 bg-red-100 border border-red-200">
+                Будь ласка, заповніть обов’язкові поля (ім’я, телефон та адресу для доставки).
+              </p>
+
+              <button type="submit" class="btn-primary w-full py-3.5 px-6 rounded-xl text-sm font-bold cursor-pointer">
+                Підтвердити замовлення →
+              </button>
+
+              <p class="mt-4 text-[11px] sm:text-xs text-muted text-center leading-relaxed">
+                Перед відправкою ми обов’язково надішлемо фото готового зефірного букета у месенджер.
+              </p>
+            </div>
+          </aside>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       4. ФУТЕР (ПОВНА ЄДНІСТЬ З index.html)
+       ========================================================= -->
+  <footer class="section-subtle border-t pt-12 pb-8" style="border-color: var(--border-default);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
+        <div class="space-y-4">
+          <a href="index.html#home" aria-label="Zephyr Bouquets" class="inline-flex items-center">
+            <span class="logo-pill">
+              <img src="assets\img\logo.png" alt="Логотип Zephyr Bouquets" class="h-12 w-auto object-contain" />
+            </span>
+          </a>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed pr-2">
+            Створюємо солодкі емоції з натуральних інгредієнтів. Кожен зефірний букет — це авторська робота, створена вручну у Львові.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-serif-luxury text-xl font-bold text-main mb-4">Каталог</h3>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li><a href="index.html#catalog" class="nav-item">Готові букети</a></li>
+            <li><a href="index.html#gallery" class="nav-item">Галерея робіт</a></li>
+            <li><a href="checkout.html" class="nav-item">Оформлення замовлення</a></li>
+            <li><a href="index.html#benefits" class="nav-item">Натуральний склад</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-serif-luxury text-xl font-bold text-main mb-4">Інформація</h3>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li><a href="index.html#about" class="nav-item">Як ми готуємо</a></li>
+            <li><a href="index.html#reviews" class="nav-item">Відгуки клієнтів</a></li>
+            <li><a href="index.html#feedback" class="nav-item">Зворотний зв'язок</a></li>
+            <li><a href="index.html#contacts" class="nav-item">Контакти та карта</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-serif-luxury text-xl font-bold text-main mb-4">Контакти</h3>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li>м. Львів, пл. Ринок, 14</li>
+            <li>Пн–Нд, 09:00 – 20:00</li>
+            <li><a href="tel:+380671234567" class="text-accent underline hover:opacity-80">+38 (067) 123-45-67</a></li>
+            <li><a href="mailto:hello@zephyrbouquets.ua" class="text-accent underline hover:opacity-80">hello@zephyrbouquets.ua</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted" style="border-color: var(--border-default);">
+        <p>© 2026 Zephyr Bouquets. Майстерня натуральних зефірних букетів.</p>
+        <div class="flex items-center gap-6">
+          <a href="index.html#home" class="nav-item">Політика конфіденційності</a>
+          <a href="index.html#home" class="nav-item">Умови використання</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AOS.js -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. Перемикач теми (синхронізований з index.html)
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function updateThemeButton(theme) {
+        if (!themeIcon || !themeLabel) return;
+        if (theme === 'dark') {
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Світла тема';
+        } else {
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Темна тема';
         }
-    </script>
+      }
+
+      updateThemeButton(htmlEl.getAttribute('data-theme') || 'light');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+          const current = htmlEl.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          htmlEl.setAttribute('data-theme', next);
+          localStorage.setItem('zephyr-theme', next);
+          updateThemeButton(next);
+        });
+      }
+
+      // 2. Мобільне меню
+      const menuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuButton && mobileMenu) {
+        menuButton.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuButton.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            menuButton.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. Каталог букетів (.jpeg)
+      const bouquets = {
+        'Ніжний Зефір': { price: 1350, img: 'assets/img/bouquet-1.jpeg' },
+        'Ягідний Оксамит': { price: 1590, img: 'assets/img/bouquet-2.jpeg' },
+        'Зефірні Тюльпани': { price: 1290, img: 'assets/img/bouquet-3.jpeg' },
+        'Піоновий Сон': { price: 1750, img: 'assets/img/bouquet-4.jpeg' },
+        'Ягідна Поляна': { price: 1480, img: 'assets/img/bouquet-5.jpeg' },
+        'Ванільна Хмаринка': { price: 1190, img: 'assets/img/bouquet-6.jpeg' }
+      };
+
+      const formatUAH = function (amount) {
+        return amount.toLocaleString('uk-UA').replace(/\u00a0/g, ' ') + ' ₴';
+      };
+
+      // Мінімальна дата доставки — завтра
+      const dateInput = document.getElementById('delivery-date');
+      if (dateInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const iso = tomorrow.toISOString().split('T')[0];
+        dateInput.min = iso;
+        dateInput.value = iso;
+      }
+
+      const qtyInput = document.getElementById('qty-input');
+      const qtyMinus = document.getElementById('qty-minus');
+      const qtyPlus = document.getElementById('qty-plus');
+      const summaryImg = document.getElementById('summary-img');
+      const summaryTitle = document.getElementById('summary-title');
+      const summaryUnit = document.getElementById('summary-unit');
+      const summaryFlavors = document.getElementById('summary-flavors');
+      const summarySubtotal = document.getElementById('summary-subtotal');
+      const summaryDelivery = document.getElementById('summary-delivery');
+      const summaryTotal = document.getElementById('summary-total');
+      const addressWrapper = document.getElementById('address-wrapper');
+      const addressLabel = document.getElementById('address-label');
+      const addressInput = document.getElementById('delivery-address');
+
+      // Читання ?bouquet=... з URL при переході з каталогу
+      const params = new URLSearchParams(window.location.search);
+      const requestedBouquet = params.get('bouquet');
+      if (requestedBouquet && bouquets[requestedBouquet]) {
+        const targetRadio = document.querySelector(`input[name="bouquet"][value="${requestedBouquet}"]`);
+        if (targetRadio) targetRadio.checked = true;
+      }
+
+      function syncOptionCards() {
+        document.querySelectorAll('.bouquet-option').forEach(function (card) {
+          const radio = card.querySelector('input[type="radio"]');
+          card.classList.toggle('is-selected', Boolean(radio && radio.checked));
+        });
+
+        document.querySelectorAll('.delivery-option').forEach(function (card) {
+          const radio = card.querySelector('input[type="radio"]');
+          card.classList.toggle('is-selected', Boolean(radio && radio.checked));
+        });
+
+        document.querySelectorAll('.flavor-pill').forEach(function (pill) {
+          const cb = pill.querySelector('input[type="checkbox"]');
+          const mark = pill.querySelector('.check-mark');
+          const checked = Boolean(cb && cb.checked);
+          pill.classList.toggle('is-selected', checked);
+          if (mark) mark.textContent = checked ? '✓' : '';
+        });
+      }
+
+      function updateSummary() {
+        syncOptionCards();
+
+        const selectedBouquetInput = document.querySelector('input[name="bouquet"]:checked');
+        const bouquetName = selectedBouquetInput ? selectedBouquetInput.value : 'Ніжний Зефір';
+        const data = bouquets[bouquetName] || bouquets['Ніжний Зефір'];
+        const qty = Math.max(1, Math.min(20, parseInt(qtyInput.value, 10) || 1));
+        qtyInput.value = qty;
+
+        const subtotal = data.price * qty;
+
+        const selectedDelivery = document.querySelector('input[name="delivery"]:checked');
+        const deliveryType = selectedDelivery ? selectedDelivery.value : 'pickup';
+        const deliveryCost = selectedDelivery ? Number(selectedDelivery.dataset.cost || 0) : 0;
+
+        if (addressWrapper && addressInput && addressLabel) {
+          if (deliveryType === 'pickup') {
+            addressWrapper.classList.add('hidden');
+            addressInput.required = false;
+          } else {
+            addressWrapper.classList.remove('hidden');
+            addressInput.required = true;
+            addressLabel.textContent = deliveryType === 'novaposhta'
+              ? 'Місто та № відділення Нової Пошти *'
+              : 'Адреса доставки у Львові *';
+          }
+        }
+
+        const checkedFlavors = Array.from(document.querySelectorAll('input[name="flavors"]:checked'))
+          .map(function (el) { return el.value; });
+
+        summaryImg.src = data.img;
+        summaryImg.alt = bouquetName;
+        summaryTitle.textContent = bouquetName;
+        summaryUnit.textContent = `${formatUAH(data.price)} × ${qty} шт`;
+        summaryFlavors.textContent = checkedFlavors.length ? checkedFlavors.join(', ') : 'На вибір майстра';
+        summarySubtotal.textContent = formatUAH(subtotal);
+        summaryDelivery.textContent = deliveryType === 'novaposhta' ? 'За тарифами НП' : formatUAH(deliveryCost);
+        summaryTotal.textContent = formatUAH(subtotal + deliveryCost);
+      }
+
+      document.querySelectorAll('input[name="bouquet"], input[name="delivery"], input[name="flavors"]').forEach(function (input) {
+        input.addEventListener('change', updateSummary);
+      });
+
+      if (qtyMinus) {
+        qtyMinus.addEventListener('click', function () {
+          qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+          updateSummary();
+        });
+      }
+
+      if (qtyPlus) {
+        qtyPlus.addEventListener('click', function () {
+          qtyInput.value = Math.min(20, (parseInt(qtyInput.value, 10) || 1) + 1);
+          updateSummary();
+        });
+      }
+
+      updateSummary();
+
+      // 4. Надсилання форми замовлення
+      const checkoutForm = document.getElementById('checkout-form');
+      const checkoutError = document.getElementById('checkout-error');
+
+      if (checkoutForm) {
+        checkoutForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById('customer-name').value.trim();
+          const phone = document.getElementById('customer-phone').value.trim();
+          const selectedDelivery = document.querySelector('input[name="delivery"]:checked');
+          const deliveryType = selectedDelivery ? selectedDelivery.value : 'pickup';
+          const address = addressInput ? addressInput.value.trim() : '';
+
+          const invalid = !name || phone.length < 9 || (deliveryType !== 'pickup' && !address);
+          if (invalid) {
+            checkoutError.classList.remove('hidden');
+            checkoutError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+
+          checkoutError.classList.add('hidden');
+
+          const selectedBouquet = document.querySelector('input[name="bouquet"]:checked').value;
+          const flavors = Array.from(document.querySelectorAll('input[name="flavors"]:checked')).map(function (el) {
+            return el.value;
+          });
+          const qty = parseInt(qtyInput.value, 10) || 1;
+          const deliveryCost = Number(selectedDelivery.dataset.cost || 0);
+          const total = bouquets[selectedBouquet].price * qty + deliveryCost;
+
+          const orderData = {
+            bouquet: selectedBouquet,
+            quantity: qty,
+            flavors: flavors,
+            delivery: deliveryType,
+            address: deliveryType === 'pickup' ? 'м. Львів, пл. Ринок, 14' : address,
+            date: dateInput ? dateInput.value : '',
+            time: document.getElementById('delivery-time').value,
+            customerName: name,
+            customerPhone: phone,
+            customerEmail: document.getElementById('customer-email').value.trim(),
+            messenger: document.getElementById('messenger').value,
+            cardText: document.getElementById('card-text').value.trim(),
+            comment: document.getElementById('order-comment').value.trim(),
+            total: total
+          };
+
+          localStorage.setItem('zephyr-last-order', JSON.stringify(orderData));
+          window.location.href = 'order-confirmation.html?bouquet=' + encodeURIComponent(selectedBouquet) + '&total=' + encodeURIComponent(total);
+        });
+      }
+
+      // 5. Анімації AOS
+      if (typeof AOS !== 'undefined') {
+        AOS.init({ duration: 600, once: true });
+      }
+    });
+  </script>
 </body>
 </html>
