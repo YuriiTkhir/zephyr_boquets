@@ -3,23 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Підтвердження замовлення авторського зефірного букета у майстерні Zephyr Bouquets." />
   <title>Замовлення прийнято — Zephyr Bouquets</title>
 
-  <!-- Google Fonts -->
+  <link rel="icon" href="assets/img/logo.png" type="image/png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- AOS.js CSS (CDN) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
-
-  <!-- Спільні стилі темної та світлої теми -->
   <link rel="stylesheet" href="style.css" />
 
-  <!-- Миттєве застосування обраної теми -->
   <script>
     (function () {
       const savedTheme = localStorage.getItem('zephyr-theme') || 'light';
@@ -29,13 +25,10 @@
 </head>
 <body>
 
-  <!-- =========================================================
-       ШАПКА САЙТУ
-       ========================================================= -->
   <header class="site-header fixed top-0 left-0 right-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 group">
-        <span class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xl transition-transform duration-300 group-hover:scale-105" style="background-color: var(--accent-primary);">
+        <span class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xl transition-transform duration-300 group-hover:scale-105" style="background-color: var(--accent-primary);" aria-hidden="true">
           Z
         </span>
         <div>
@@ -53,27 +46,23 @@
           id="theme-toggle"
           type="button"
           aria-label="Перемкнути тему"
-          class="btn-secondary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer"
+          class="btn-secondary min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer"
         >
-          <span id="theme-icon" class="text-base leading-none">🌙</span>
+          <span id="theme-icon" class="text-base leading-none" aria-hidden="true">🌙</span>
           <span id="theme-label" class="hidden sm:inline">Темна тема</span>
         </button>
 
-        <a href="index.html" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+        <a href="index.html" class="btn-primary min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
           На головну
         </a>
       </div>
     </div>
   </header>
 
-  <!-- =========================================================
-       ПІДТВЕРДЖЕННЯ ЗАМОВЛЕННЯ ЗЕФІРНОГО БУКЕТА
-       ========================================================= -->
   <main class="section-canvas pt-32 pb-24 min-h-screen flex items-center">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-
       <div class="zephyr-card rounded-3xl p-8 sm:p-12 text-center" data-aos="fade-up">
-        <div class="w-16 h-16 rounded-2xl soft-badge mx-auto flex items-center justify-center text-3xl mb-6">
+        <div class="w-16 h-16 rounded-2xl soft-badge mx-auto flex items-center justify-center text-3xl mb-6" aria-hidden="true">
           🌸
         </div>
 
@@ -89,7 +78,6 @@
           Майстер-зефірист уже отримав вашу заявку. Найближчим часом ми зв'яжемося з вами для уточнення деталей та надішлемо фото готового букета перед відправкою.
         </p>
 
-        <!-- Деталі замовлення -->
         <div class="rounded-2xl p-6 text-left space-y-3.5 text-sm mb-8" style="background-color: var(--bg-subtle); border: 1px solid var(--border-default);">
           <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
             <span class="text-muted">Обраний букет:</span>
@@ -122,23 +110,18 @@
           </div>
         </div>
 
-        <!-- Кнопки навігації -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="index.html#catalog" class="btn-primary w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-semibold">
+          <a href="index.html#catalog" class="btn-primary w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-sm font-semibold">
             Переглянути інші зефірні букети
           </a>
-          <a href="checkout.html" class="btn-secondary w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-semibold">
+          <a href="checkout.html" class="btn-secondary w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-sm font-semibold">
             Оформити ще одне замовлення
           </a>
         </div>
       </div>
-
     </div>
   </main>
 
-  <!-- =========================================================
-       ФУТЕР
-       ========================================================= -->
   <footer class="section-subtle py-8 text-xs text-muted">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
       <p>© 2026 Zephyr Bouquets. Майстерня натуральних зефірних букетів.</p>
@@ -146,12 +129,10 @@
     </div>
   </footer>
 
-  <!-- AOS.js -->
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      // 1. Перемикач теми
       const htmlEl = document.documentElement;
       const themeToggleBtn = document.getElementById('theme-toggle');
       const themeIcon = document.getElementById('theme-icon');
@@ -177,7 +158,6 @@
         updateThemeButton(next);
       });
 
-      // 2. Підстановка даних замовлення з localStorage (або URL-параметрів)
       const savedOrderRaw = localStorage.getItem('zephyr-last-order');
       const urlParams = new URLSearchParams(window.location.search);
 
@@ -192,21 +172,27 @@
           date: urlParams.get('date') || 'Найближчим часом',
           delivery: urlParams.get('delivery') || "Кур'єрська доставка по місту",
           address: urlParams.get('address') || 'Уточнюється з менеджером',
-          total: 'Уточнюється менеджером'
+          total: urlParams.get('total') ? urlParams.get('total') + ' ₴' : 'Уточнюється менеджером'
         };
       }
 
       if (order) {
-        document.getElementById('conf-number').textContent = order.orderNumber;
-        document.getElementById('conf-bouquet').textContent = order.bouquet;
-        document.getElementById('conf-flavors').textContent = order.flavors;
-        document.getElementById('conf-client').textContent = order.phone ? `${order.name} (${order.phone})` : order.name;
-        document.getElementById('conf-delivery').textContent = `${order.delivery} • ${order.date}`;
-        document.getElementById('conf-address').textContent = order.address;
-        document.getElementById('conf-total').textContent = order.total;
+        const clientName = order.name || order.customerName || 'Гість майстерні';
+        const clientPhone = order.phone || order.customerPhone || '';
+        const flavorsText = Array.isArray(order.flavors) ? order.flavors.join(', ') : (order.flavors || 'На вибір майстра');
+
+        document.getElementById('conf-number').textContent = order.orderNumber || 'ZB-482910';
+        document.getElementById('conf-bouquet').textContent = order.bouquet || 'Ніжний Зефір';
+        document.getElementById('conf-flavors').textContent = flavorsText;
+        document.getElementById('conf-client').textContent = clientPhone ? `${clientName} (${clientPhone})` : clientName;
+        document.getElementById('conf-delivery').textContent = order.date ? `${order.delivery} • ${order.date}` : order.delivery;
+        document.getElementById('conf-address').textContent = order.address || 'Уточнюється з менеджером';
+        document.getElementById('conf-total').textContent = typeof order.total === 'number' ? `${order.total} ₴` : order.total;
       }
 
-      AOS.init({ duration: 600, once: true });
+      if (typeof AOS !== 'undefined') {
+        AOS.init({ duration: 600, once: true });
+      }
     });
   </script>
 </body>

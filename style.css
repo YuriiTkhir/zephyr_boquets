@@ -1,6 +1,6 @@
 /* =========================================================
    ZEPHYR BOUQUETS — СВІТЛА (КРЕМОВА) ТА ТЕМНА (КАКАО) ТЕМИ
-   Орієнтир архітектури: GitHub Light / GitHub Dark Dimmed
+   Оптимізовано під стандарти контрастності WCAG AA
    ========================================================= */
 
 :root {
@@ -12,10 +12,10 @@
   --border-default: #e6d9d0;
   --border-hover: #c5969d;
   --text-primary: #332522;
-  --text-secondary: #705d58;
-  --accent-primary: #b56572;
-  --accent-hover: #9c4f5c;
-  --accent-soft: rgba(181, 101, 114, 0.12);
+  --text-secondary: #63514c;
+  --accent-primary: #9e4756; /* Покращений контраст WCAG AA (> 5.1:1) */
+  --accent-hover: #833845;
+  --accent-soft: rgba(158, 71, 86, 0.12);
   --card-shadow: 0 4px 16px rgba(51, 37, 34, 0.05);
   --card-shadow-hover: 0 10px 26px rgba(51, 37, 34, 0.10);
   --hero-gradient: linear-gradient(
@@ -28,7 +28,7 @@
 }
 
 [data-theme="dark"] {
-  /* Темна тема: затишний гіркий шоколад і какао у стилі GitHub Dark */
+  /* Темна тема: затишний гіркий шоколад і какао */
   --bg-canvas: #1c1615;
   --bg-subtle: #231c1a;
   --bg-card: #2a211f;
@@ -36,10 +36,10 @@
   --border-default: #3e312f;
   --border-hover: #7d585d;
   --text-primary: #f2e8e4;
-  --text-secondary: #b6a49e;
-  --accent-primary: #cb7d89;
-  --accent-hover: #da919c;
-  --accent-soft: rgba(203, 125, 137, 0.15);
+  --text-secondary: #c4b3ad;
+  --accent-primary: #e0919e; /* Покращений контраст WCAG AA на темному фоні */
+  --accent-hover: #eba6b2;
+  --accent-soft: rgba(224, 145, 158, 0.15);
   --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   --card-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
   --hero-gradient: linear-gradient(
@@ -67,6 +67,16 @@ body {
 
 h1, h2, h3, .font-serif-luxury {
   font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Видимий стан focus для клавіатурної навігації (a11y) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
 /* Поверхні та тексти через CSS-змінні */
@@ -101,15 +111,10 @@ h1, h2, h3, .font-serif-luxury {
   color: var(--accent-primary);
 }
 
-/* Градієнт поверх відео-банера (затемнює лише ліву частину під текстом) */
 .hero-overlay {
   background: var(--hero-gradient);
   transition: background 0.3s ease;
 }
-
-/* =========================================================
-   СПОКІЙНА ДИНАМІКА: КНОПКИ, КАРТКИ ТА СЕКЦІЇ (GITHUB STYLE)
-   ========================================================= */
 
 /* Основна кнопка */
 .btn-primary {
@@ -119,10 +124,14 @@ h1, h2, h3, .font-serif-luxury {
   transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+[data-theme="dark"] .btn-primary {
+  color: #1c1615;
+}
+
 .btn-primary:hover {
   background-color: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(181, 101, 114, 0.28);
+  box-shadow: 0 6px 18px rgba(158, 71, 86, 0.28);
 }
 
 .btn-primary:active {
@@ -221,8 +230,8 @@ h1, h2, h3, .font-serif-luxury {
 
 .swiper-button-next,
 .swiper-button-prev {
-  width: 42px !important;
-  height: 42px !important;
+  width: 44px !important;
+  height: 44px !important;
   border-radius: 999px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-default);
