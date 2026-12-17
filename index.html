@@ -981,6 +981,147 @@
       </div>
     </section>
 
+
+    <!-- =========================================================
+         7.5 ІНТЕРАКТИВНИЙ КАЛЬКУЛЯТОР ВАРТОСТІ БУКЕТА (ЛР №11)
+         ========================================================= -->
+    <section id="zephyr-calculator" class="section-canvas py-16 sm:py-20" aria-labelledby="calc-heading">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="zephyr-card rounded-3xl p-6 sm:p-10" data-aos="fade-up">
+          <div class="text-center mb-8">
+            <span class="soft-badge inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-[0.16em] mb-3">
+              Онлайн-калькулятор
+            </span>
+            <h2 id="calc-heading" class="font-serif-luxury text-3xl sm:text-4xl font-bold text-main">
+              Розрахуйте вартість авторського букета
+            </h2>
+            <p class="text-muted text-sm sm:text-base mt-2 max-w-xl mx-auto">
+              Налаштуйте кількість зефірних квітів, оформлення та додаткові опції — вартість оновлюється миттєво
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <!-- Ліва частина: параметри -->
+            <div class="space-y-5">
+              <!-- Параметр 1: Кількість квітів -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="calc-flowers" class="block text-xs font-semibold text-main">
+                    Кількість зефірних квітів (7–51 шт) *
+                  </label>
+                  <span class="text-xs text-accent font-medium">45 ₴ / шт</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input
+                    type="number"
+                    id="calc-flowers"
+                    name="calcFlowers"
+                    min="7"
+                    max="51"
+                    step="1"
+                    value="19"
+                    required
+                    aria-describedby="error-flowers"
+                    aria-invalid="false"
+                    class="zephyr-input w-24 px-3 py-2.5 rounded-xl text-sm font-bold text-center"
+                  />
+                  <input
+                    type="range"
+                    id="calc-flowers-range"
+                    min="7"
+                    max="51"
+                    step="1"
+                    value="19"
+                    aria-label="Повзунок кількості зефірних квітів"
+                    class="flex-1 accent-[#b56572] cursor-pointer"
+                  />
+                </div>
+                <p id="error-flowers" role="alert" class="hidden mt-1.5 text-xs text-red-600 font-medium"></p>
+              </div>
+
+              <!-- Параметр 2: Тип пакування -->
+              <div>
+                <label for="calc-packaging" class="block text-xs font-semibold text-main mb-1.5">
+                  Тип оформлення та пакування
+                </label>
+                <select
+                  id="calc-packaging"
+                  name="calcPackaging"
+                  aria-describedby="error-packaging"
+                  class="zephyr-input w-full px-4 py-3 rounded-xl text-sm"
+                >
+                  <option value="craft">Дизайнерський крафт (+150 ₴)</option>
+                  <option value="box">Капелюшна коробка (+350 ₴)</option>
+                  <option value="dome">Преміум-коробка з прозорим куполом (+550 ₴)</option>
+                </select>
+                <p id="error-packaging" role="alert" class="hidden mt-1.5 text-xs text-red-600 font-medium"></p>
+              </div>
+
+              <!-- Параметри 3, 4, 5: Додаткові опції (checkbox) -->
+              <fieldset class="space-y-2.5 pt-1">
+                <legend class="text-xs font-semibold text-main mb-2">Додаткові опції</legend>
+
+                <label for="calc-berries" class="flex items-center justify-between gap-3 p-3 rounded-xl border cursor-pointer transition-colors hover:border-[var(--accent-primary)]" style="background-color: var(--bg-subtle); border-color: var(--border-default);">
+                  <span class="flex items-center gap-2.5 text-xs sm:text-sm text-main">
+                    <input type="checkbox" id="calc-berries" class="h-4 w-4 rounded accent-[#b56572]" />
+                    Натуральне ягідне асорті (преміум-смаки)
+                  </span>
+                  <span class="text-xs font-semibold text-accent shrink-0">+120 ₴</span>
+                </label>
+
+                <label for="calc-thermo" class="flex items-center justify-between gap-3 p-3 rounded-xl border cursor-pointer transition-colors hover:border-[var(--accent-primary)]" style="background-color: var(--bg-subtle); border-color: var(--border-default);">
+                  <span class="flex items-center gap-2.5 text-xs sm:text-sm text-main">
+                    <input type="checkbox" id="calc-thermo" class="h-4 w-4 rounded accent-[#b56572]" />
+                    Термоупаковка та охолодження
+                  </span>
+                  <span class="text-xs font-semibold text-accent shrink-0">+90 ₴</span>
+                </label>
+
+                <label for="calc-urgent" class="flex items-center justify-between gap-3 p-3 rounded-xl border cursor-pointer transition-colors hover:border-[var(--accent-primary)]" style="background-color: var(--bg-subtle); border-color: var(--border-default);">
+                  <span class="flex items-center gap-2.5 text-xs sm:text-sm text-main">
+                    <input type="checkbox" id="calc-urgent" class="h-4 w-4 rounded accent-[#b56572]" />
+                    Термінове виготовлення за 6 год
+                  </span>
+                  <span class="text-xs font-semibold text-accent shrink-0">+250 ₴</span>
+                </label>
+              </fieldset>
+            </div>
+
+            <!-- Права частина: результат розрахунку -->
+            <div class="rounded-2xl p-6 flex flex-col justify-between h-full border" style="background-color: var(--bg-subtle); border-color: var(--border-default);">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                  Орієнтовна вартість
+                </span>
+                <p id="calc-total-price" aria-live="polite" class="font-serif-luxury text-4xl sm:text-5xl font-bold text-accent mt-2">
+                  1 405 ₴
+                </p>
+                <p id="calc-breakdown" class="text-xs text-muted mt-3 leading-relaxed">
+                  Квіти (19×45 ₴): 855 ₴ • Дизайнерський крафт: 150 ₴ • Робота майстра: 400 ₴
+                </p>
+              </div>
+
+              <div class="mt-6 space-y-2.5">
+                <a
+                  id="calc-order-link"
+                  href="checkout.html"
+                  class="btn-primary w-full inline-flex items-center justify-center py-3.5 px-6 rounded-xl text-sm font-bold text-center transition-opacity"
+                >
+                  Замовити за цим розрахунком →
+                </a>
+                <button
+                  type="button"
+                  id="calc-reset-btn"
+                  class="btn-secondary w-full py-2.5 px-4 rounded-xl text-xs font-semibold cursor-pointer"
+                >
+                  Скинути параметри
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- =========================================================
          8. ШВИДКЕ ЗАМОВЛЕННЯ БУКЕТА (.jpeg)
          ========================================================= -->
@@ -1557,5 +1698,8 @@
 
   <!-- Скрипт валідації форми зворотного зв'язку (ЛР №9) -->
   <script src="assets/js/validation.js" defer></script>
+  
+  <!-- Інтерактивний калькулятор вартості букета (ЛР №11) -->
+  <script src="assets/js/widget.js" defer></script>
 </body>
 </html>
